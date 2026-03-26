@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EzyHeal | Smart Pharmacy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+
+<body>
+
+    <div class="sticky-top">
+        <header class="main-header">
+            <div class="header-container">
+                <div class="header-left">
+                    <div class="logo" onclick="showPage('home')">✚ EzyHeal</div>
+                    <div class="pincode">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Deliver to <br><strong>380001</strong></span>
+                    </div>
+                </div>
+
+                <div class="menu-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <nav class="nav-links" id="nav-menu">
+                    <a href="#" onclick="showPage('home')" class="nav-item active" id="nav-home">Home</a>
+                    <a href="#" onclick="showPage('medicines')" class="nav-item" id="nav-medicines">Medicines</a>
+                    <a href="#" onclick="showPage('lab-tests')" class="nav-item" id="nav-lab-tests">Lab Test</a>
+                    <a href="#" onclick="showPage('hospital-appointments')" class="nav-item"
+                        id="nav-hospital-appointments">Hospital</a>
+                    <a href="#" onclick="showPage('ai-assistant')" class="nav-item" id="nav-ai-assistant">AI Health</a>
+                    <a href="#" onclick="showPage('my-orders')" class="nav-item" id="nav-my-orders">My Orders</a>
+                    <a href="#" onclick="showPage('store-locator')" class="nav-item" id="nav-store-locator">Lab
+                        Located</a>
+
+                    <div class="mobile-only-actions">
+                        <div class="action-item" id="mobile-user-profile-btn" onclick="openAuthModal()"><i
+                                class="fas fa-user-circle"></i> Sign In</div>
+                        <div class="profile-dropdown" id="mobile-profile-dropdown" style="display: none;">
+                            <div class="profile-dropdown-item" onclick="showUserDetails()"><i class="fas fa-user"></i>
+                                Show Details</div>
+                            <div class="profile-dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i>
+                                Logout</div>
+                        </div>
+                        <div class="action-item mobile-cart-btn">
+                            <i class="fas fa-shopping-cart"></i> <span>Cart (0)</span>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="header-right desktop-only">
+                    <div class="action-item" id="user-profile-btn" onclick="openAuthModal()"><i
+                            class="fas fa-user-circle"></i> Sign In</div>
+                    <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+                        <div class="profile-dropdown-item" onclick="showUserDetails()"><i class="fas fa-user"></i> Show
+                            Details</div>
+                        <div class="profile-dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout
+                        </div>
+                    </div>
+                    <div class="action-item" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Cart (0)</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="main-search" placeholder="Search for medicines..." onkeyup="searchMedicine()">
+                <button class="search-btn" onclick="document.getElementById('main-search').focus()"><i
+                        class="fas fa-search"></i><span> Search</span></button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Bar -->
+        <div class="mobile-nav-bar">
+            <a href="#" onclick="showPage('home')" class="mobile-nav-item active" id="mobile-nav-home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" onclick="showPage('medicines')" class="mobile-nav-item" id="mobile-nav-medicines">
+                <i class="fas fa-pills"></i>
+                <span>Medicines</span>
+            </a>
+            <a href="#" onclick="showPage('lab-tests')" class="mobile-nav-item" id="mobile-nav-lab-tests">
+                <i class="fas fa-flask"></i>
+                <span>Lab Test</span>
+            </a>
+            <a href="#" onclick="showPage('hospital-appointments')" class="mobile-nav-item"
+                id="mobile-nav-hospital-appointments">
+                <i class="fas fa-hospital"></i>
+                <span>Hospital</span>
+            </a>
+            <a href="#" onclick="showPage('ai-assistant')" class="mobile-nav-item" id="mobile-nav-ai-assistant">
+                <i class="fas fa-brain"></i>
+                <span>AI Health</span>
+            </a>
+            <a href="#" onclick="showPage('my-orders')" class="mobile-nav-item" id="mobile-nav-my-orders">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Orders</span>
+            </a>
+            <a href="#" onclick="showPage('store-locator')" class="mobile-nav-item" id="mobile-nav-store-locator">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Store</span>
+            </a>
+        </div>
+    </div>
+
+    <main id="content-area">
+        <section id="home" class="page active">
+            <div class="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item">
+                        <img src="Carousel1.jpeg" alt="Medicine">
+                        <div class="carousel-caption">
+                            <h2>Healthy Life, <br>Ezy Life</h2>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="m2.jpeg" alt="Medicine">
+                        <div class="carousel-caption">
+                            <h2>Flat 20% Off <br>On All Medicines</h2>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="m3.jpeg" alt="Medicine">
+                        <div class="carousel-caption">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="c-prev" onclick="moveSlide(-1)">❮</button>
+                <button class="c-next" onclick="moveSlide(1)">❯</button>
+            </div>
+
+
+            <div class="section-title">
+                <h2>Top Selling Medicines</h2>
+            </div>
+            <div class="product-grid" id="home-products"></div>
+            <div class="view-more-container">
+                <button class="view-more-btn" onclick="showPage('medicines')">
+                    <span>View More Medicines</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="medicines" class="page">
+            <h2>All Medicines</h2>
+            <div class="product-grid" id="all-medicines"></div>
+        </section>
+
+        <section id="lab-tests" class="page">
+            <h2>Lab Test Booking</h2>
+            <div class="lab-tests-container">
+                <div class="lab-booking-section">
+                    <h3>📋 Book Lab Test</h3>
+                    <form id="lab-test-form" class="hospital-form">
+                        <!-- Step 1: Select Test -->
+                        <div class="form-group">
+                            <label for="lab-test-select">Select Lab Test:</label>
+                            <select id="lab-test-select" required>
+                                <option value="">-- Choose a Test --</option>
+                            </select>
+                        </div>
+
+                        <!-- Step 2: Select Lab -->
+                        <div class="form-group">
+                            <label for="lab-select">Select Lab:</label>
+                            <select id="lab-select" required>
+                                <option value="">-- Choose a Lab --</option>
+                            </select>
+                        </div>
+
+                        <!-- Step 3: Select Date -->
+                        <div class="form-group">
+                            <label for="lab-test-date">Date:</label>
+                            <input type="date" id="lab-test-date" required min="">
+                        </div>
+
+                        <!-- Step 4: Select Time Slot -->
+                        <div class="form-group">
+                            <label>Available Time Slots:</label>
+                            <p style="font-size: 13px; color: #666; margin: 8px 0;">
+                                <span title="Available"
+                                    style="display: inline-block; width: 12px; height: 12px; background: rgba(0, 212, 170, 0.15); border: 2px solid #00d4aa; border-radius: 3px; margin-right: 6px;"></span>
+                                <span title="Booked"
+                                    style="display: inline-block; width: 12px; height: 12px; background: #e8e8e8; border: 2px solid #ccc; border-radius: 3px; margin-right: 6px;"></span>
+                            </p>
+                            <div id="lab-time-slots-container" class="time-slots-grid"></div>
+                            <input type="hidden" id="lab-selected-time" value="">
+                        </div>
+
+                        <!-- Step 5: Payment Fee Section -->
+                        <div class="form-group payment-section"
+                            style="background: #fff9e6; padding: 15px; border-radius: 8px; border-left: 4px solid #ff9800;">
+                            <h4 style="margin: 0 0 10px 0; color: #ff9800;">💳 Lab Test Confirmation Fee</h4>
+                            <p style="margin: 5px 0; color: #666; font-size: 14px;">A minimal confirmation fee of
+                                <strong style="color: #ff9800; font-size: 16px;">₹100</strong> is required to secure
+                                your lab test booking.</p>
+                            <div style="margin-top: 10px; padding: 10px; background: white; border-radius: 5px;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="checkbox" id="lab-payment-confirm"
+                                        style="width: 18px; height: 18px; margin-right: 10px; cursor: pointer;">
+                                    <span style="font-size: 14px;">I agree to pay <strong>₹100</strong> as lab test
+                                        confirmation fee</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="book-lab-test-btn">Book Lab Test</button>
+                    </form>
+                </div>
+
+                <div class="lab-info-section">
+                    <h3>📍 Available Labs & Tests</h3>
+                    <div id="labs-list" class="labs-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hospital-appointments" class="page">
+            <h2>Hospital Appointments</h2>
+            <div class="hospital-appointments-container">
+                <div class="hospital-booking-section">
+                    <h3>Book Hospital Appointment</h3>
+                    <form id="hospital-appointment-form" class="hospital-form">
+                        <div class="form-group">
+                            <label for="hospital-select">Select Hospital:</label>
+                            <select id="hospital-select" required>
+                                <option value="">-- Choose a Hospital --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="problem-select">Select Medical Specialty:</label>
+                            <select id="problem-select" required>
+                                <option value="">-- Select Problem Type --</option>
+                            </select>
+                            <small class="problem-description" id="problem-description"
+                                style="color: #666; font-size: 12px; margin-top: 5px; display: block;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-date">Date:</label>
+                            <input type="date" id="appointment-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Available Time Slots:</label>
+                            <p style="font-size: 13px; color: #666; margin: 8px 0;">
+                                <span title="Available"
+                                    style="display: inline-block; width: 12px; height: 12px; background: rgba(0, 212, 170, 0.15); border: 2px solid #00d4aa; border-radius: 3px; margin-right: 6px;"></span>
+                                <span title="Booked"
+                                    style="display: inline-block; width: 12px; height: 12px; background: #e8e8e8; border: 2px solid #ccc; border-radius: 3px; margin-right: 6px;"></span>
+                            </p>
+                            <div id="time-slots-container" class="time-slots-grid"></div>
+                            <input type="hidden" id="selected-time" value="">
+                        </div>
+
+                        <!-- Confirmation Fee Section -->
+                        <div class="form-group payment-section"
+                            style="background: #fff9e6; padding: 15px; border-radius: 8px; border-left: 4px solid #ff9800;">
+                            <h4 style="margin: 0 0 10px 0; color: #ff9800;">💳 Appointment Confirmation Fee</h4>
+                            <p style="margin: 5px 0; color: #666; font-size: 14px;">A minimal confirmation fee of
+                                <strong style="color: #ff9800; font-size: 16px;">₹100</strong> is required to secure
+                                your appointment.</p>
+                            <div style="margin-top: 10px; padding: 10px; background: white; border-radius: 5px;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="checkbox" id="payment-confirm"
+                                        style="width: 18px; height: 18px; margin-right: 10px; cursor: pointer;">
+                                    <span style="font-size: 14px;">I agree to pay <strong>₹100</strong> as appointment
+                                        confirmation fee</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="book-appointment-btn">Book
+                            Appointment</button>
+                    </form>
+                </div>
+
+                <div class="hospital-list-section">
+                    <h3>Available Hospitals</h3>
+                    <div id="hospitals-list" class="hospitals-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="my-hospital-appointments" class="page">
+            <h2>My Hospital Appointments</h2>
+            <div id="my-hospital-appointments-container">
+                <div class="appointments-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading your appointments...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="my-lab-tests" class="page">
+            <h2>My Lab Test Bookings</h2>
+            <div id="my-lab-tests-container">
+                <div class="appointments-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading your lab test bookings...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="store-locator" class="page">
+            <h2>Lab Locations</h2>
+            <div class="store-container">
+                <div class="store-sidebar" id="lab-locations-sidebar">
+                    <!-- Lab locations will be dynamically loaded here -->
+                    <p style="text-align: center; color: #999; padding: 20px;">Loading lab locations...</p>
+                </div>
+                <div class="map-view" style="display: flex; flex-direction: column; gap: 15px;">
+                    <div id="map"
+                        style="width: 100%; height: 400px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <div id="lab-contact-info"
+                        style="padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9;">
+                        <p style="text-align: center; color: #999;">Select a lab to view details</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Health Assistant Page -->
+        <section id="ai-assistant" class="page">
+            <h2>🤖 AI Health Assistant</h2>
+            <p class="page-subtitle">Get instant health advice powered by AI</p>
+
+            <!-- Language and Voice Controls -->
+            <div class="ai-controls">
+                <div class="language-selector">
+                    <label for="ai-language">🌐 Language:</label>
+                    <select id="ai-language">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="gu">ગુજરાતી (Gujarati)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="bn">বাংলা (Bengali)</option>
+                        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                        <option value="ml">മലയാളം (Malayalam)</option>
+                    </select>
+                </div>
+                <div class="voice-controls">
+                    <button id="voice-settings-btn" class="voice-btn" onclick="toggleVoiceSettings()">
+                        <i class="fas fa-cog"></i> Voice Settings
+                    </button>
+                    <div id="voice-settings-panel" class="voice-settings-panel" style="display: none;">
+                        <label>
+                            <input type="checkbox" id="auto-speak" checked>
+                            🔊 Auto-speak responses
+                        </label>
+                        <div class="voice-rate">
+                            <label for="speech-rate">Speech Rate:</label>
+                            <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1">
+                            <span id="rate-value">1.0x</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-container">
+                <!-- Tab Navigation -->
+                <div class="ai-tabs">
+                    <button class="ai-tab-btn active" onclick="switchAiTab('symptom-analyzer')">
+                        <i class="fas fa-heartbeat"></i> Symptom Analyzer
+                    </button>
+                    <button class="ai-tab-btn" onclick="switchAiTab('health-qa')">
+                        <i class="fas fa-question-circle"></i> Health Q&A
+                    </button>
+                    <button class="ai-tab-btn" onclick="switchAiTab('medicine-info')">
+                        <i class="fas fa-pills"></i> Medicine Info
+                    </button>
+                </div>
+
+                <!-- Symptom Analyzer Tab -->
+                <div class="ai-tab-content active" id="symptom-analyzer">
+                    <div class="ai-card">
+                        <h3><i class="fas fa-heartbeat"></i> Symptom Analyzer</h3>
+                        <p class="ai-description">Describe your symptoms and get health insights. Remember: This is NOT
+                            a medical diagnosis.</p>
+
+                        <form id="symptom-form" onsubmit="analyzeSymptomsSubmit(event)">
+                            <div class="form-group">
+                                <label for="symptoms-input">Describe your symptoms:</label>
+                                <div class="input-with-voice">
+                                    <textarea id="symptoms-input"
+                                        placeholder="e.g., I have a headache and fever for 2 days..." rows="4"
+                                        required></textarea>
+                                    <button type="button" class="voice-input-btn"
+                                        onclick="startVoiceInput('symptoms-input')" title="Voice Input">
+                                        <i class="fas fa-microphone" id="mic-symptoms"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="symptom-age">Your Age (optional):</label>
+                                    <input type="number" id="symptom-age" placeholder="e.g., 25" min="1" max="120">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="symptom-gender">Gender (optional):</label>
+                                    <select id="symptom-gender">
+                                        <option value="">-- Select --</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="medical-history">Medical History (optional):</label>
+                                <textarea id="medical-history" placeholder="Any existing conditions or allergies..."
+                                    rows="3"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary" id="analyze-btn">
+                                <i class="fas fa-analytics"></i> Analyze Symptoms
+                            </button>
+                        </form>
+
+                        <div id="symptom-result" class="ai-result" style="display: none;">
+                            <div class="result-header">
+                                <h4><i class="fas fa-lightbulb"></i> Analysis Result</h4>
+                                <div class="result-actions">
+                                    <button class="btn-voice" onclick="speakText('symptom-result')" title="Read aloud">
+                                        <i class="fas fa-volume-up"></i> Speak
+                                    </button>
+                                    <button class="btn-secondary" onclick="clearSymptomResult()">Clear</button>
+                                </div>
+                            </div>
+                            <div class="result-content"></div>
+                            <p class="disclaimer"><i class="fas fa-exclamation-circle"></i> <strong>Important:</strong>
+                                This is general health information and NOT a medical diagnosis. Please consult a
+                                healthcare professional for proper diagnosis and treatment.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Q&A Tab -->
+                <div class="ai-tab-content" id="health-qa">
+                    <div class="ai-card">
+                        <h3><i class="fas fa-question-circle"></i> Health Q&A</h3>
+                        <p class="ai-description">Ask health-related questions and get instant answers from our AI
+                            assistant.</p>
+
+                        <form id="qa-form" onsubmit="askHealthQuestionSubmit(event)">
+                            <div class="form-group">
+                                <label for="health-question">Ask your health question:</label>
+                                <div class="input-with-voice">
+                                    <textarea id="health-question"
+                                        placeholder="e.g., What are the benefits of drinking water? How do I manage stress?..."
+                                        rows="4" required></textarea>
+                                    <button type="button" class="voice-input-btn"
+                                        onclick="startVoiceInput('health-question')" title="Voice Input">
+                                        <i class="fas fa-microphone" id="mic-question"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary" id="qa-btn">
+                                <i class="fas fa-search"></i> Get Answer
+                            </button>
+                        </form>
+
+                        <div id="qa-result" class="ai-result" style="display: none;">
+                            <div class="result-header">
+                                <h4><i class="fas fa-reply"></i> Answer</h4>
+                                <div class="result-actions">
+                                    <button class="btn-voice" onclick="speakText('qa-result')" title="Read aloud">
+                                        <i class="fas fa-volume-up"></i> Speak
+                                    </button>
+                                    <button class="btn-secondary" onclick="clearQAResult()">Clear</button>
+                                </div>
+                            </div>
+                            <div class="result-content"></div>
+                            <p class="disclaimer"><i class="fas fa-exclamation-circle"></i> <strong>Note:</strong> This
+                                is general health information for educational purposes only. For professional medical
+                                advice, please consult a healthcare provider.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medicine Info Tab -->
+                <div class="ai-tab-content" id="medicine-info">
+                    <div class="ai-card">
+                        <h3><i class="fas fa-pills"></i> Medicine Information</h3>
+                        <p class="ai-description">Get detailed information about any medicine. Always consult your
+                            doctor before taking any medication.</p>
+
+                        <form id="medicine-form" onsubmit="getMedicineInfoSubmit(event)">
+                            <div class="form-group">
+                                <label for="medicine-name">Medicine Name:</label>
+                                <div class="input-with-voice">
+                                    <input type="text" id="medicine-name"
+                                        placeholder="e.g., Paracetamol, Aspirin, Amoxicillin..." required>
+                                    <button type="button" class="voice-input-btn"
+                                        onclick="startVoiceInput('medicine-name')" title="Voice Input">
+                                        <i class="fas fa-microphone" id="mic-medicine"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary" id="medicine-btn">
+                                <i class="fas fa-search"></i> Get Medicine Info
+                            </button>
+                        </form>
+
+                        <div id="medicine-result" class="ai-result" style="display: none;">
+                            <div class="result-header">
+                                <h4><i class="fas fa-info-circle"></i> Medicine Details</h4>
+                                <div class="result-actions">
+                                    <button class="btn-voice" onclick="speakText('medicine-result')" title="Read aloud">
+                                        <i class="fas fa-volume-up"></i> Speak
+                                    </button>
+                                    <button class="btn-secondary" onclick="clearMedicineResult()">Clear</button>
+                                </div>
+                            </div>
+                            <div class="result-content"></div>
+                            <p class="disclaimer"><i class="fas fa-exclamation-circle"></i> <strong>Disclaimer:</strong>
+                                This is educational information about medicines. Always consult your doctor or
+                                pharmacist before taking any medication.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="ai-loading" class="ai-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI is analyzing your request...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Orders Page -->
+        <div class="page" id="my-orders">
+            <h2 class="page-title"><i class="fas fa-shopping-bag"></i> My Orders</h2>
+            <p class="page-subtitle">Track and manage your orders</p>
+
+            <div id="orders-container">
+                <div class="orders-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading your orders...</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>✚ EzyHeal</h3>
+                <p>Your trusted partner for health and wellness. We deliver quality medicines and healthcare products
+                    right to your doorstep.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i
+                            class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4><b>Quick Links</b></h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('medicines')">Medicines</a></li>
+                    <li><a href="#" onclick="showPage('lab-tests')">Lab Tests</a></li>
+                    <li><a href="#" onclick="showPage('store-locator')">Store Locator</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4><b>Customer Care</b></h4>
+                <ul>
+                    <li><a href="#" onclick="event.preventDefault(); openAboutModal()">About Us</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); openContactModal()">Contact Us</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); openFaqModal()">FAQs</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); openPrivacyModal()">Privacy Policy</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); openTermsModal()">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4><b></b></h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-phone"></i> <span>+91 1800-123-4567</span></li>
+                    <li><i class="fas fa-envelope"></i> <span>support@ezyheal.com</span></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <span> 
+                        Iskon cross road,Ahmedabad,Gujarat -380015</span>
+                    </li>
+                    <li><i class="fas fa-clock"></i> <span>Mon-Sat: 9:00 AM - 10:00 PM</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 EzyHeal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal (Login/Register) -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-overlay" onclick="closeAuthModal()"></div>
+        <div class="auth-modal-content">
+            <button class="auth-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="login-tab" onclick="showAuthTab('login')">Login</button>
+                <button class="auth-tab" id="register-tab" onclick="showAuthTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="login-form">
+                <div class="auth-header">
+                    <h2>Welcome Back!</h2>
+                    <p>Sign in to your EzyHeal account</p>
+                </div>
+                <form onsubmit="return handleLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password"
+                            onclick="event.preventDefault(); openForgotPasswordModal()">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="auth-submit-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" onclick="showAuthTab('register')">Register here</a></p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form" id="register-form">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Join EzyHeal for better healthcare</p>
+                </div>
+                <form onsubmit="return handleRegister(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="register-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="text" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="register-phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="register-password" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirm Password</label>
+                        <input type="password" id="register-confirm-password" placeholder="Confirm your password"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                            <label style="margin: 0;"><i class="fas fa-key"></i> Email OTP</label>
+                            <button type="button" id="register-otp-btn" class="auth-submit-btn"
+                                style="padding: 8px 12px; font-size: 13px;" onclick="sendRegisterOTP(event)"><i
+                                    class="fas fa-paper-plane"></i> Send OTP</button>
+                        </div>
+                        <input type="text" id="register-otp" placeholder="Enter 6-digit OTP" maxlength="6"
+                            pattern="[0-9]{6}" required>
+                        <small class="form-hint">We’ll email a 6-digit code to verify your address</small>
+                        <small class="form-hint" id="register-otp-status"></small> <button type="button"
+                            id="register-resend-otp-btn" class="resend-otp-btn" onclick="resendRegisterOTP()" disabled
+                            style="margin-top: 8px; display: none;">
+                            <i class="fas fa-redo"></i> Resend OTP <span id="register-resend-timer"></span>
+                        </button>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="register-terms" required> I agree to the <a href="#"
+                                onclick="event.preventDefault(); openTermsModal()">Terms & Conditions</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="auth-submit-btn"><i class="fas fa-user-plus"></i> Register</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" onclick="showAuthTab('login')">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="product-modal" id="product-modal">
+        <div class="product-modal-overlay" onclick="closeProductModal()"></div>
+        <div class="product-modal-content">
+            <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img id="modal-img" src="" alt="Product">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-name"></h2>
+                    <p class="modal-price" id="modal-price"></p>
+
+                    <div class="modal-section">
+                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                        <p id="modal-description"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h4><i class="fas fa-prescription-bottle-alt"></i> How to Use</h4>
+                        <p id="modal-usage"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Side Effects</h4>
+                        <p id="modal-side-effects"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h4><i class="fas fa-cube"></i> Quantity</h4>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="decreaseQuantity()">−</button>
+                            <input type="number" id="modal-quantity" value="1" min="1" max="100" readonly>
+                            <button class="qty-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                        <div id="qty-error" class="qty-error" style="display: none;"></div>
+                        <p id="qty-availability" class="qty-info"></p>
+                    </div>
+
+                    <button class="modal-add-btn" id="modal-add-btn"><i class="fas fa-cart-plus"></i> Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="forgot-password-modal" id="forgot-password-modal">
+        <div class="auth-modal-overlay" onclick="closeForgotPasswordModal()"></div>
+        <div class="auth-modal-content">
+            <button class="auth-close" onclick="closeForgotPasswordModal()"><i class="fas fa-times"></i></button>
+
+            <!-- progress indicator for all steps -->
+            <div class="forgot-progress">
+                <span class="progress-step active"></span>
+                <span class="progress-step"></span>
+                <span class="progress-step"></span>
+            </div>
+
+            <!-- Step 1: Enter Email Address -->
+            <div class="forgot-step" id="forgot-step-1">
+                <div class="auth-icon"><i class="fas fa-user-lock"></i></div>
+                <div class="auth-header">
+                    <h2>Forgot Password?</h2>
+                    <p>No worries! Enter your email to reset it.</p>
+                </div>
+                <form onsubmit="return sendEmailOTP(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="forgot-email" placeholder="name@example.com" required>
+                        <small class="form-hint">We'll send a 6-digit OTP to this email</small>
+                    </div>
+                    <button type="submit" class="auth-submit-btn"><i class="fas fa-paper-plane"></i> Send Verification Code</button>
+                </form>
+                <div class="auth-footer">
+                    <p><a class="back-to-login" href="#" onclick="backToLogin()"><i class="fas fa-arrow-left"></i> Back to Login</a></p>
+                </div>
+            </div>
+
+            <!-- Step 2: Verify OTP -->
+            <div class="forgot-step" id="forgot-step-2" style="display: none;">
+                <div class="auth-icon"><i class="fas fa-key"></i></div>
+                <div class="auth-header">
+                    <h2>Verify OTP</h2>
+                    <p>Enter the 6-digit code sent to <strong id="display-email"></strong></p>
+                </div>
+                <form onsubmit="return verifyOTP(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Enter OTP</label>
+                        <input type="text" id="otp-input" placeholder="Enter 6-digit OTP" required maxlength="6"
+                            pattern="[0-9]{6}">
+                        <small class="form-hint otp-hint">OTP is valid for 5 minutes</small>
+                        <small class="form-hint otp-generated" id="otp-display" style="display: none;">
+                            <strong>For demo purposes - Your OTP is: <span id="generated-otp"></span></strong>
+                        </small>
+                    </div>
+                    <button type="submit" class="auth-submit-btn"><i class="fas fa-check-circle"></i> Verify
+                        OTP</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Didn't receive code?
+                        <button id="resend-otp-btn" class="resend-otp-link" onclick="resendOTPWithTimer()" disabled>
+                            <i class="fas fa-redo"></i> Resend OTP <span id="resend-timer">(60s)</span>
+                        </button>
+                    </p>
+                    <p><a href="#" onclick="changeEmail()">Change Email</a></p>
+                </div>
+            </div>
+
+            <!-- Step 3: Reset Password -->
+            <div class="forgot-step" id="forgot-step-3" style="display: none;">
+                <div class="auth-icon"><i class="fas fa-lock"></i></div>
+                <div class="auth-header">
+                    <h2>Reset Password</h2>
+                    <p>Create a new password for your account</p>
+                </div>
+                <form onsubmit="return resetPassword(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> New Password</label>
+                        <input type="password" id="new-password" placeholder="Enter new password" required
+                            minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirm New Password</label>
+                        <input type="password" id="confirm-new-password" placeholder="Confirm new password" required
+                            minlength="6">
+                    </div>
+                    <button type="submit" class="auth-submit-btn"><i class="fas fa-save"></i> Reset Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Confirmation Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-modal-overlay" onclick="closeCheckoutModal()"></div>
+        <div class="checkout-modal-content">
+            <button class="modal-close" onclick="closeCheckoutModal()"><i class="fas fa-times"></i></button>
+
+            <div class="checkout-header">
+                <h2><i class="fas fa-shopping-bag"></i> Confirm Your Order</h2>
+                <p>Review your items before placing the order</p>
+            </div>
+
+            <div class="checkout-items" id="checkout-items">
+                <!-- Cart items will be displayed here -->
+            </div>
+
+            <!-- Prescription Warning -->
+            <div id="prescription-warning"
+                style="display: none; background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%); border: 2px solid #ffc107; border-radius: 10px; padding: 15px; margin-bottom: 15px;">
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <i class="fas fa-prescription" style="font-size: 24px; color: #856404; margin-top: 2px;"></i>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #856404; font-size: 15px;"><i
+                                class="fas fa-exclamation-triangle"></i> Prescription Required</h4>
+                        <p style="margin: 0; color: #856404; font-size: 13px; line-height: 1.5;">Your order contains
+                            medicines that require a prescription. Please keep a <strong>hard copy of your valid
+                                prescription</strong> ready. Our delivery agent will verify it at the time of delivery.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="checkout-subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Charges:</span>
+                    <span>₹50</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount:</span>
+                    <span id="checkout-total">₹0</span>
+                </div>
+            </div>
+
+            <div class="checkout-actions">
+                <button class="cancel-btn" onclick="closeCheckoutModal()"><i class="fas fa-times-circle"></i>
+                    Cancel</button>
+                <button class="confirm-btn" onclick="confirmCheckout()"><i class="fas fa-check-circle"></i> Confirm
+                    Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details & Payment Modal -->
+    <div class="checkout-modal" id="order-details-modal">
+        <div class="checkout-modal-overlay" onclick="closeOrderDetailsModal()"></div>
+        <div class="checkout-modal-content order-details-content">
+            <button class="modal-close" onclick="closeOrderDetailsModal()"><i class="fas fa-times"></i></button>
+
+            <div class="checkout-header">
+                <h2><i class="fas fa-clipboard-list"></i> Delivery & Payment</h2>
+                <p>Please provide your details to place the order</p>
+            </div>
+
+            <form id="order-details-form" onsubmit="return submitOrderDetails(event)">
+                <div class="order-form-grid">
+                    <div class="form-group">
+                        <label for="order-first-name">First Name</label>
+                        <input type="text" id="order-first-name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-last-name">Last Name</label>
+                        <input type="text" id="order-last-name" placeholder="Enter last name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-email">Email</label>
+                        <input type="email" id="order-email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="order-address">Address</label>
+                        <textarea id="order-address" rows="3" placeholder="House number, street, city, state, ZIP"
+                            required></textarea>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <h4>Payment Method</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" id="payment-card" value="card" checked
+                                onchange="handlePaymentMethodChange(event)">
+                            <span>Credit / Debit Card</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" id="payment-bank" value="bank"
+                                onchange="handlePaymentMethodChange(event)">
+                            <span>Bank Transfer</span>
+                        </label>
+                    </div>
+
+                    <div class="card-details" id="card-details-section">
+                        <div class="form-group full-width">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" inputmode="numeric" maxlength="16"
+                                placeholder="16-digit card number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry (MM/YY)</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" inputmode="numeric" maxlength="3"
+                                placeholder="3-digit CVV" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-total-row">
+                    <span>Total Payable:</span>
+                    <strong id="order-total-amount">₹0</strong>
+                </div>
+
+                <div class="checkout-actions">
+                    <button type="button" class="cancel-btn" onclick="closeOrderDetailsModal()"><i
+                            class="fas fa-chevron-left"></i> Back</button>
+                    <button type="submit" class="confirm-btn"><i class="fas fa-check-circle"></i> Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div class="tracking-modal" id="tracking-modal">
+        <div class="tracking-content">
+            <button class="modal-close" onclick="closeTrackingModal()"><i class="fas fa-times"></i></button>
+            <div class="tracking-header">
+                <h2><i class="fas fa-shipping-fast"></i> Track Order</h2>
+                <p class="tracking-id" id="tracking-order-id"></p>
+            </div>
+            <div class="tracking-timeline" id="tracking-timeline">
+                <!-- Timeline will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="checkout-modal" id="user-details-modal">\n <div class="checkout-modal-overlay"
+            onclick="closeUserDetailsModal()"></div>
+        <div class="checkout-modal-content user-details-content">
+            <button class="modal-close" onclick="closeUserDetailsModal()"><i class="fas fa-times"></i></button>
+
+            <div class="checkout-header">
+                <h2><i class="fas fa-user-circle"></i> User Profile</h2>
+                <p>Your account information</p>
+            </div>
+
+            <div class="user-info-section">
+                <div class="user-info-item">
+                    <span class="info-label"><i class="fas fa-user"></i> Name:</span>
+                    <span class="info-value" id="user-detail-name">-</span>
+                </div>
+                <div class="user-info-item">
+                    <span class="info-label"><i class="fas fa-envelope"></i> Email:</span>
+                    <span class="info-value" id="user-detail-email">-</span>
+                </div>
+                <div class="user-info-item">
+                    <span class="info-label"><i class="fas fa-phone"></i> Phone:</span>
+                    <span class="info-value" id="user-detail-phone">-</span>
+                </div>
+            </div>
+
+            <div class="checkout-actions">
+                <button class="confirm-btn" onclick="closeUserDetailsModal()"><i class="fas fa-check"></i>
+                    Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div class="custom-alert-modal" id="custom-alert-modal">
+        <div class="custom-alert-overlay"></div>
+        <div class="custom-alert-content">
+            <div class="custom-alert-icon" id="custom-alert-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="custom-alert-body">
+                <h3 id="custom-alert-title">Alert</h3>
+                <p id="custom-alert-message"></p>
+            </div>
+            <div class="custom-alert-actions">
+                <button class="custom-alert-btn" id="custom-alert-btn" onclick="closeCustomAlert()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Payment Modal -->
+    <div class="checkout-modal" id="appointment-payment-modal">
+        <div class="checkout-modal-overlay" onclick="closeAppointmentPaymentModal()"></div>
+        <div class="checkout-modal-content order-details-content">
+            <button class="modal-close" onclick="closeAppointmentPaymentModal()"><i class="fas fa-times"></i></button>
+
+            <div class="checkout-header">
+                <h2><i class="fas fa-hospital"></i> Hospital Appointment Payment</h2>
+                <p>Complete your payment to confirm the appointment</p>
+            </div>
+
+            <form id="appointment-payment-form" onsubmit="return submitAppointmentPayment(event)">
+                <!-- Appointment Summary -->
+                <div class="appointment-summary" id="appointment-summary-display"
+                    style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #333;">📋 Appointment Summary</h4>
+                    <p><strong>Hospital:</strong> <span id="payment-hospital-name">-</span></p>
+                    <p><strong>Date:</strong> <span id="payment-appointment-date">-</span></p>
+                    <p><strong>Time:</strong> <span id="payment-appointment-time">-</span></p>
+                </div>
+
+                <!-- Patient Details -->
+                <div class="order-form-grid">
+                    <div class="form-group">
+                        <label for="appointment-first-name">First Name</label>
+                        <input type="text" id="appointment-first-name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment-last-name">Last Name</label>
+                        <input type="text" id="appointment-last-name" placeholder="Enter last name" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="appointment-email">Email</label>
+                        <input type="email" id="appointment-email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment-phone">Phone Number</label>
+                        <input type="tel" id="appointment-phone" placeholder="Enter 10-digit phone number"
+                            pattern="[0-9]{10}" required>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div class="payment-section">
+                    <h4>Payment Method</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="appointment-payment-method" id="appointment-payment-card"
+                                value="card" checked onchange="handleAppointmentPaymentMethodChange(event)">
+                            <span>Credit / Debit Card</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="appointment-payment-method" id="appointment-payment-bank"
+                                value="bank" onchange="handleAppointmentPaymentMethodChange(event)">
+                            <span>Bank Transfer / UPI</span>
+                        </label>
+                        <!-- Pay at Hospital option removed -->
+                    </div>
+
+                    <!-- Card Details Section -->
+                    <div class="card-details" id="appointment-card-details-section">
+                        <div class="form-group full-width">
+                            <label for="appointment-card-number">Card Number</label>
+                            <input type="text" id="appointment-card-number" inputmode="numeric" maxlength="16"
+                                placeholder="16-digit card number">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-card-expiry">Expiry (MM/YY)</label>
+                            <input type="text" id="appointment-card-expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-card-cvv">CVV</label>
+                            <input type="password" id="appointment-card-cvv" inputmode="numeric" maxlength="3"
+                                placeholder="3-digit CVV">
+                        </div>
+                    </div>
+
+                    <!-- Bank Transfer Details Section (Hidden by default) -->
+                    <div class="bank-details" id="appointment-bank-details-section" style="display: none;">
+                        <p style="color: #666; margin: 10px 0;">Please transfer ₹100 to:</p>
+                        <div style="background: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+                            <p><strong>Bank Name:</strong> EzyHeal Medical Bank</p>
+                            <p><strong>Account Number:</strong> 1234567890</p>
+                            <p><strong>IFSC Code:</strong> EZHL0000001</p>
+                            <p><strong>UPI ID:</strong> ezyheal@bankname</p>
+                        </div>
+                        <div class="form-group full-width" style="margin-top: 10px;">
+                            <label for="appointment-upi-id">Your UPI ID (Optional)</label>
+                            <input type="text" id="appointment-upi-id" placeholder="yourname@bankname">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation Fee Section -->
+                <div class="payment-fee-section"
+                    style="background: #fff9e6; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #ffe082;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span>Confirmation Fee:</span>
+                        <strong style="font-size: 18px; color: #ff9800;">₹100</strong>
+                    </div>
+                    <label style="display: flex; align-items: center; cursor: pointer; margin-top: 10px;">
+                        <input type="checkbox" id="appointment-terms-agree"
+                            style="width: 18px; height: 18px; margin-right: 10px; cursor: pointer;" required>
+                        <span style="font-size: 13px; color: #666;">I confirm the appointment booking and agree to pay
+                            the confirmation fee</span>
+                    </label>
+                </div>
+
+                <!-- Actions -->
+                <div class="checkout-actions">
+                    <button type="button" class="cancel-btn" onclick="closeAppointmentPaymentModal()"><i
+                            class="fas fa-chevron-left"></i> Back</button>
+                    <button type="submit" class="confirm-btn"><i class="fas fa-credit-card"></i> Pay ₹100 &
+                        Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lab Test Payment Modal -->
+    <div class="checkout-modal" id="lab-test-payment-modal">
+        <div class="checkout-modal-overlay" onclick="closeLabTestPaymentModal()"></div>
+        <div class="checkout-modal-content order-details-content">
+            <button class="modal-close" onclick="closeLabTestPaymentModal()"><i class="fas fa-times"></i></button>
+
+            <div class="checkout-header">
+                <h2><i class="fas fa-flask"></i> Lab Test Booking Payment</h2>
+                <p>Complete your payment to confirm the lab test booking</p>
+            </div>
+
+            <form id="lab-test-payment-form" onsubmit="return submitLabTestPayment(event)">
+                <!-- Lab Test Summary -->
+                <div class="appointment-summary" id="lab-test-summary-display"
+                    style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #333;">📋 Lab Test Summary</h4>
+                    <p><strong>Lab:</strong> <span id="payment-lab-name">-</span></p>
+                    <p><strong>Test:</strong> <span id="payment-test-name">-</span></p>
+                    <p><strong>Date:</strong> <span id="payment-lab-date">-</span></p>
+                    <p><strong>Time:</strong> <span id="payment-lab-time">-</span></p>
+                    <p><strong>Fee:</strong> <span id="payment-lab-fee">₹100</span></p>
+                </div>
+
+                <!-- Patient Details -->
+                <div class="order-form-grid">
+                    <div class="form-group">
+                        <label for="lab-first-name">First Name</label>
+                        <input type="text" id="lab-first-name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lab-last-name">Last Name</label>
+                        <input type="text" id="lab-last-name" placeholder="Enter last name" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="lab-email">Email</label>
+                        <input type="email" id="lab-email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lab-phone">Phone Number</label>
+                        <input type="tel" id="lab-phone" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div class="payment-section">
+                    <h4>Payment Method</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="lab-payment-method" id="lab-payment-card" value="card" checked
+                                onchange="handleLabPaymentMethodChange(event)">
+                            <span>Credit / Debit Card</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="lab-payment-method" id="lab-payment-bank" value="bank"
+                                onchange="handleLabPaymentMethodChange(event)">
+                            <span>Bank Transfer / UPI</span>
+                        </label>
+                    </div>
+
+                    <!-- Card Details Section -->
+                    <div class="card-details" id="lab-card-details-section">
+                        <div class="form-group full-width">
+                            <label for="lab-card-number">Card Number</label>
+                            <input type="text" id="lab-card-number" inputmode="numeric" maxlength="16"
+                                placeholder="16-digit card number">
+                        </div>
+                        <div class="form-group">
+                            <label for="lab-card-expiry">Expiry (MM/YY)</label>
+                            <input type="text" id="lab-card-expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="lab-card-cvv">CVV</label>
+                            <input type="password" id="lab-card-cvv" inputmode="numeric" maxlength="3"
+                                placeholder="3-digit CVV">
+                        </div>
+                    </div>
+
+                    <!-- Bank Transfer Details Section (Hidden by default) -->
+                    <div class="bank-details" id="lab-bank-details-section" style="display: none;">
+                        <p style="color: #666; margin: 10px 0;">Please transfer ₹100 to:</p>
+                        <div style="background: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+                            <p><strong>Bank Name:</strong> EzyHeal Medical Bank</p>
+                            <p><strong>Account Number:</strong> 1234567890</p>
+                            <p><strong>IFSC Code:</strong> EZHL0000001</p>
+                            <p><strong>UPI ID:</strong> ezyheal@bankname</p>
+                        </div>
+                        <div class="form-group full-width" style="margin-top: 10px;">
+                            <label for="lab-upi-id">Your UPI ID (Optional)</label>
+                            <input type="text" id="lab-upi-id" placeholder="yourname@bankname">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation Fee Section -->
+                <div class="payment-fee-section"
+                    style="background: #fff9e6; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #ffe082;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span>Confirmation Fee:</span>
+                        <strong style="font-size: 18px; color: #ff9800;">₹100</strong>
+                    </div>
+                    <label style="display: flex; align-items: center; cursor: pointer; margin-top: 10px;">
+                        <input type="checkbox" id="lab-terms-agree"
+                            style="width: 18px; height: 18px; margin-right: 10px; cursor: pointer;" required>
+                        <span style="font-size: 13px; color: #666;">I confirm the lab test booking and agree to pay the
+                            confirmation fee</span>
+                    </label>
+                </div>
+
+                <!-- Actions -->
+                <div class="checkout-actions">
+                    <button type="button" class="cancel-btn" onclick="closeLabTestPaymentModal()"><i
+                            class="fas fa-chevron-left"></i> Back</button>
+                    <button type="submit" class="confirm-btn"><i class="fas fa-credit-card"></i> Pay ₹100 &
+                        Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="terms-modal" id="terms-modal">
+        <div class="auth-modal-overlay" onclick="closeTermsModal()"></div>
+        <div class="auth-modal-content terms-content">
+            <button class="auth-close" onclick="closeTermsModal()"><i class="fas fa-times"></i></button>
+
+            <div class="terms-header">
+                <h2><i class="fas fa-file-contract"></i> Terms & Conditions</h2>
+                <p>Last Updated: January 2026</p>
+            </div>
+
+            <div class="terms-body">
+                <div class="terms-section">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By accessing and using the EzyHeal website and services, you accept and agree to be bound by the
+                        terms and provision of this agreement. If you do not agree to abide by the above, please do not
+                        use this service.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>2. Use License</h3>
+                    <p>Permission is granted to temporarily download one copy of the materials on EzyHeal's website for
+                        personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer
+                        of title, and under this license you may not:</p>
+                    <ul>
+                        <li>Modify or copy the materials</li>
+                        <li>Use the materials for any commercial purpose or for any public display</li>
+                        <li>Attempt to reverse engineer any software contained on EzyHeal's website</li>
+                        <li>Remove any copyright or other proprietary notations from the materials</li>
+                    </ul>
+                </div>
+
+                <div class="terms-section">
+                    <h3>3. Medical Disclaimer</h3>
+                    <p>The information provided on EzyHeal is for general informational purposes only and is not
+                        intended as a substitute for professional medical advice, diagnosis, or treatment. Always seek
+                        the advice of your physician or other qualified health provider with any questions you may have
+                        regarding a medical condition.</p>
+                    <p>Never disregard professional medical advice or delay in seeking it because of something you have
+                        read on this website.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>4. Product Information</h3>
+                    <p>EzyHeal strives to provide accurate product information. However, we do not warrant that product
+                        descriptions or other content on this site is accurate, complete, reliable, current, or
+                        error-free. If a product offered by EzyHeal is not as described, your sole remedy is to return
+                        it in unused condition.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>5. Prescription Medications</h3>
+                    <p>Prescription medications require a valid prescription from a licensed healthcare provider. By
+                        placing an order for prescription medications, you represent that you have a valid prescription
+                        and that the information you provide is accurate and complete.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>6. User Account</h3>
+                    <p>You are responsible for maintaining the confidentiality of your account and password. You agree
+                        to accept responsibility for all activities that occur under your account or password. You must
+                        notify us immediately of any unauthorized use of your account.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>7. Payment Terms</h3>
+                    <p>All prices are in Indian Rupees (₹) unless otherwise stated. Payment must be made at the time of
+                        order placement. We accept various payment methods including credit cards, debit cards, and
+                        digital wallets. All payments are processed securely.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>8. Shipping and Delivery</h3>
+                    <p>EzyHeal will make reasonable efforts to deliver products within the estimated delivery time.
+                        However, delivery times are estimates and not guaranteed. We are not liable for any delays in
+                        delivery due to circumstances beyond our control.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>9. Returns and Refunds</h3>
+                    <p>Returns are accepted within 7 days of delivery for non-prescription items in original, unopened
+                        condition. Prescription medications cannot be returned for safety reasons. Refunds will be
+                        processed within 5-7 business days after we receive and inspect the returned item.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>10. Privacy Policy</h3>
+                    <p>Your use of EzyHeal is also governed by our Privacy Policy. Please review our Privacy Policy to
+                        understand our practices regarding the collection and use of your personal information.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>11. Limitation of Liability</h3>
+                    <p>EzyHeal shall not be liable for any indirect, incidental, special, consequential, or punitive
+                        damages resulting from your use of or inability to use the service, even if EzyHeal has been
+                        advised of the possibility of such damages.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>12. Changes to Terms</h3>
+                    <p>EzyHeal reserves the right to modify these terms and conditions at any time. Your continued use
+                        of the website after any such changes constitutes your acceptance of the new terms and
+                        conditions.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>13. Contact Information</h3>
+                    <p>If you have any questions about these Terms & Conditions, please contact us at:</p>
+                    <ul>
+                        <li>Email: support@ezyheal.com</li>
+                        <li>Phone: +91 1800-123-4567</li>
+                        <li>Address: 12, Raja Park, Jaipur, Rajasthan - 302004</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="terms-footer">
+                <button class="auth-submit-btn" onclick="closeTermsModal()"><i class="fas fa-check"></i> I
+                    Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load My Orders when page is shown
+        function loadMyOrders() {
+            // Check localStorage for user_id (as set by handleLogin in script.js)
+            const userId = localStorage.getItem('user_id');
+            const ordersContainer = document.getElementById('orders-container');
+
+            console.log('Loading orders for userId:', userId);
+
+            // If user is not logged in, show login prompt
+            if (!userId) {
+                ordersContainer.innerHTML = `
+                    <div class="orders-empty">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <h3>Please Login</h3>
+                        <p>You need to login to view your orders</p>
+                        <button onclick="openAuthModal()">Login Now</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // User is logged in, load their orders
+            ordersContainer.innerHTML = `
+                <div class="orders-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading your orders...</p>
+                </div>
+            `;
+
+            fetch(`http://localhost:5555/api/orders/${userId}`, {
+                headers: {
+                    'X-User-Id': userId
+                }
+            })
+                .then(res => {
+                    console.log('API Response status:', res.status);
+                    if (res.status === 401 || res.status === 403) {
+                        // Authentication failed, clear localStorage and show login
+                        localStorage.removeItem('user_id');
+                        localStorage.removeItem('user_name');
+                        localStorage.removeItem('user_email');
+
+                        // Immediately show login prompt
+                        ordersContainer.innerHTML = `
+                            <div class="orders-empty">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <h3>Session Expired</h3>
+                                <p>Please login again to view your orders</p>
+                                <button onclick="openAuthModal()">Login Now</button>
+                            </div>
+                        `;
+                        throw new Error('Authentication failed. Please login again.');
+                    }
+                    return res.json().then(data => ({ status: res.status, data }));
+                })
+                .then(response => {
+                    console.log('Orders data:', response.data);
+                    const data = response.data;
+                    if (data.orders && data.orders.length > 0) {
+                        ordersContainer.innerHTML = '';
+                        data.orders.forEach(order => {
+                            const orderCard = createOrderCard(order);
+                            ordersContainer.appendChild(orderCard);
+                        });
+                    } else {
+                        ordersContainer.innerHTML = `
+                            <div class="orders-empty">
+                                <i class="fas fa-shopping-bag"></i>
+                                <h3>No Orders Yet</h3>
+                                <p>Start shopping to see your orders here</p>
+                                <button onclick="showPage('medicines')">Browse Medicines</button>
+                            </div>
+                        `;
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading orders:', err);
+
+                    // Check if it's an authentication error
+                    if (err.message.includes('Authentication failed')) {
+                        ordersContainer.innerHTML = `
+                            <div class="orders-empty">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <h3>Session Expired</h3>
+                                <p>Please login again to view your orders</p>
+                                <button onclick="openAuthModal()">Login Now</button>
+                            </div>
+                        `;
+                    } else {
+                        ordersContainer.innerHTML = `
+                            <div class="orders-empty">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <h3>Error Loading Orders</h3>
+                                <p>Please try again later</p>
+                                <p style="font-size: 12px; color: #999;">Error: ${err.message}</p>
+                            </div>
+                        `;
+                    }
+                });
+        }
+
+        function createOrderCard(order) {
+            const card = document.createElement('div');
+            card.className = 'order-card';
+
+            // items is already an array from the API, no need to parse
+            const items = Array.isArray(order.items) ? order.items : (typeof order.items === 'string' ? JSON.parse(order.items) : []);
+            const itemsHTML = items.map(item => `
+                <div class="order-item">
+                    <img src="${item.img || 'https://via.placeholder.com/60'}" alt="${item.name}" class="order-item-img">
+                    <div class="order-item-details">
+                        <div class="order-item-name">${item.name}</div>
+                        <div class="order-item-qty">Quantity: ${item.quantity || 1}</div>
+                    </div>
+                    <div class="order-item-price">₹${(item.price || 0) * (item.quantity || 1)}</div>
+                </div>
+            `).join('');
+
+            const statusClass = order.status || 'pending';
+            const orderDate = new Date(order.created_at).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            card.innerHTML = `
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">Order #${order.id}</div>
+                        <div class="order-date">${orderDate}</div>
+                    </div>
+                    <div class="order-status ${statusClass}">${statusClass}</div>
+                </div>
+                <div class="order-items">
+                    ${itemsHTML}
+                </div>
+                <div class="order-summary">
+                    <div class="order-total">Total: ₹${order.total_amount || 0}</div>
+                    <div class="order-payment">${order.payment_method}</div>
+                </div>
+                <div class="order-actions">
+                    <button class="order-btn track" onclick="trackOrder(${order.id})">
+                        <i class="fas fa-shipping-fast"></i> Track Order
+                    </button>
+                    <button class="order-btn details" onclick="viewOrderDetails(${order.id})">
+                        <i class="fas fa-info-circle"></i> View Details
+                    </button>
+                    ${order.status !== 'delivered' && order.status !== 'cancelled' ? `
+                    <button class="order-btn cancel" onclick="cancelOrder(${order.id})">
+                        <i class="fas fa-times-circle"></i> Cancel Order
+                    </button>
+                    ` : ''}
+                </div>
+            `;
+
+            return card;
+        }
+
+        function trackOrder(orderId) {
+            document.getElementById('tracking-modal').classList.add('open');
+            document.getElementById('tracking-order-id').textContent = `Order #${orderId}`;
+
+            // Simulate tracking data (you can fetch from API)
+            const timeline = document.getElementById('tracking-timeline');
+            timeline.innerHTML = `
+                <div class="tracking-step completed">
+                    <div class="tracking-step-icon"><i class="fas fa-check"></i></div>
+                    <div class="tracking-step-title">Order Placed</div>
+                    <div class="tracking-step-time">${new Date().toLocaleDateString()}</div>
+                    <div class="tracking-step-desc">Your order has been received</div>
+                </div>
+                <div class="tracking-step completed">
+                    <div class="tracking-step-icon"><i class="fas fa-check"></i></div>
+                    <div class="tracking-step-title">Order Confirmed</div>
+                    <div class="tracking-step-time">${new Date().toLocaleDateString()}</div>
+                    <div class="tracking-step-desc">Order confirmed and being prepared</div>
+                </div>
+                <div class="tracking-step active">
+                    <div class="tracking-step-icon"></div>
+                    <div class="tracking-step-title">Out for Delivery</div>
+                    <div class="tracking-step-time">Expected today</div>
+                    <div class="tracking-step-desc">Your order is on the way</div>
+                </div>
+                <div class="tracking-step">
+                    <div class="tracking-step-icon"></div>
+                    <div class="tracking-step-title">Delivered</div>
+                    <div class="tracking-step-desc">Order will be delivered soon</div>
+                </div>
+            `;
+        }
+
+        function closeTrackingModal() {
+            document.getElementById('tracking-modal').classList.remove('open');
+        }
+
+        function viewOrderDetails(orderId) {
+            showCustomAlert(`Viewing details for Order #${orderId}`, 'info', 'Order Details');
+        }
+
+        // Cancel Order Function
+        async function cancelOrder(orderId) {
+            const confirmed = confirm('Are you sure you want to cancel this order?');
+            if (!confirmed) return;
+
+            try {
+                const response = await fetch(`http://localhost:5555/api/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-User-Id': localStorage.getItem('user_id')
+                    },
+                    body: JSON.stringify({ status: 'cancelled' })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    await showCustomAlert('Order cancelled successfully', 'success', 'Cancelled');
+                    // Reload orders
+                    loadMyOrders();
+                } else {
+                    await showCustomAlert(`Failed to cancel order: ${data.error || 'Unknown error'}`, 'error', 'Error');
+                }
+            } catch (error) {
+                console.error('Error cancelling order:', error);
+                await showCustomAlert(`Error cancelling order: ${error.message}`, 'error', 'Error');
+            }
+        }
+
+        // Override showPage to load orders when My Orders is selected
+        const originalShowPage = window.showPage;
+        window.showPage = function (pageName) {
+            originalShowPage(pageName);
+            if (pageName === 'my-orders') {
+                loadMyOrders();
+            }
+        };
+    </script>
+</body>
+
+</html>
+
+<!-- About Us Modal -->
+<div class="terms-modal" id="about-modal">
+    <div class="auth-modal-overlay" onclick="closeAboutModal()"></div>
+    <div class="auth-modal-content terms-content">
+        <button class="auth-close" onclick="closeAboutModal()"><i class="fas fa-times"></i></button>
+
+        <div class="terms-header">
+            <h2><i class="fas fa-info-circle"></i> About EzyHeal</h2>
+            <p>Your Trusted Healthcare Partner</p>
+        </div>
+
+        <div class="terms-body">
+            <div class="terms-section">
+                <h3>Who We Are</h3>
+                <p>EzyHeal is India's leading online pharmacy and healthcare platform, dedicated to making quality
+                    healthcare accessible to everyone. Founded in 2026, we've been serving thousands of customers across
+                    major cities with genuine medicines, lab tests, and healthcare services.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Our Mission</h3>
+                <p>To revolutionize healthcare delivery in India by providing convenient, affordable, and reliable
+                    access to medicines and healthcare services through technology-driven solutions.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>What We Offer</h3>
+                <ul>
+                    <li><strong>Genuine Medicines:</strong> 100% authentic medicines sourced directly from licensed
+                        manufacturers</li>
+                    <li><strong>Lab Tests:</strong> Comprehensive diagnostic services with home sample collection</li>
+                    <li><strong>Hospital Appointments:</strong> Easy booking at partner hospitals across India</li>
+                    <li><strong>AI Health Assistant:</strong> Get instant health advice powered by advanced AI</li>
+                    <li><strong>24/7 Support:</strong> Round-the-clock customer service for your queries</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>Why Choose EzyHeal?</h3>
+                <ul>
+                    <li>✓ Licensed and certified online pharmacy</li>
+                    <li>✓ Fast delivery within 24-48 hours</li>
+                    <li>✓ Secure payment options</li>
+                    <li>✓ Expert pharmacist consultation</li>
+                    <li>✓ Easy returns and refunds</li>
+                    <li>✓ Privacy and data security guaranteed</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>Our Presence</h3>
+                <p>We operate in major cities including Jaipur, Delhi, Ahmedabad, and Bangalore with plans to expand
+                    across India. Our network includes 4+ physical stores and partnerships with leading hospitals and
+                    diagnostic centers.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Contact Us</h3>
+                <p>Have questions? We're here to help!</p>
+                <ul>
+                    <li><strong>Phone:</strong> +91 1800-123-4567 (Toll-Free)</li>
+                    <li><strong>Email:</strong> support@ezyheal.com</li>
+                    <li><strong>Address:</strong> 12, Raja Park, Jaipur, Rajasthan - 302004</li>
+                    <li><strong>Hours:</strong> Mon-Sat: 9:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="terms-footer">
+            <button class="auth-submit-btn" onclick="closeAboutModal()"><i class="fas fa-check"></i> Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="terms-modal" id="contact-modal">
+    <div class="auth-modal-overlay" onclick="closeContactModal()"></div>
+    <div class="auth-modal-content terms-content">
+        <button class="auth-close" onclick="closeContactModal()"><i class="fas fa-times"></i></button>
+
+        <div class="terms-header">
+            <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+            <p>We're here to help</p>
+        </div>
+
+        <div class="terms-body">
+            <div class="terms-section">
+                <ul>
+                    <li><strong>Phone:</strong> +91 1800-123-4567</li>
+                    <li><strong>Email:</strong> support@ezyheal.com</li>
+                    <li><strong>Address:</strong> 12, Raja Park, Jaipur, Rajasthan - 302004</li>
+                    <li><strong>Hours:</strong> Mon-Sat: 9:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="terms-footer">
+            <button class="auth-submit-btn" onclick="closeContactModal()"><i class="fas fa-check"></i> Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- FAQs Modal -->
+<div class="terms-modal" id="faq-modal">
+    <div class="auth-modal-overlay" onclick="closeFaqModal()"></div>
+    <div class="auth-modal-content terms-content">
+        <button class="auth-close" onclick="closeFaqModal()"><i class="fas fa-times"></i></button>
+
+        <div class="terms-header">
+            <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            <p>Find answers to common questions</p>
+        </div>
+
+        <div class="terms-body">
+            <div class="terms-section">
+                <h3>General Questions</h3>
+                <p><strong>Q: What is EzyHeal?</strong></p>
+                <p>A: EzyHeal is an online pharmacy and healthcare platform that delivers medicines, lab tests, and
+                    healthcare services to your doorstep.</p>
+
+                <p><strong>Q: Is EzyHeal a licensed pharmacy?</strong></p>
+                <p>A: Yes, we are a fully licensed online pharmacy registered with the appropriate authorities and
+                    comply with all regulations.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Ordering & Delivery</h3>
+                <p><strong>Q: How do I place an order?</strong></p>
+                <p>A: Simply search for medicines, add them to cart, and proceed to checkout. You'll need to create an
+                    account or login first.</p>
+
+                <p><strong>Q: What is the delivery time?</strong></p>
+                <p>A: We deliver within 24-48 hours in most cities. Express delivery options are available for urgent
+                    orders.</p>
+
+                <p><strong>Q: Do you deliver to my location?</strong></p>
+                <p>A: We currently deliver to major cities. Enter your pincode during checkout to check availability.
+                </p>
+
+                <p><strong>Q: What are the delivery charges?</strong></p>
+                <p>A: Standard delivery charge is ₹50. Free delivery on orders above ₹500.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Payments</h3>
+                <p><strong>Q: What payment methods do you accept?</strong></p>
+                <p>A: We accept credit/debit cards, net banking, UPI, and digital wallets. Cash on delivery is available
+                    for select locations.</p>
+
+                <p><strong>Q: Is my payment information secure?</strong></p>
+                <p>A: Yes, all payments are processed through secure, encrypted gateways. We never store your card
+                    details.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Prescriptions</h3>
+                <p><strong>Q: Do I need a prescription?</strong></p>
+                <p>A: Prescription medicines require a valid prescription from a licensed doctor. OTC medicines don't
+                    need prescriptions.</p>
+
+                <p><strong>Q: How do I upload my prescription?</strong></p>
+                <p>A: You can upload your prescription during checkout or email it to prescriptions@ezyheal.com with
+                    your order number.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Returns & Refunds</h3>
+                <p><strong>Q: Can I return medicines?</strong></p>
+                <p>A: Non-prescription items can be returned within 7 days if unopened. Prescription medicines cannot be
+                    returned for safety reasons.</p>
+
+                <p><strong>Q: How long does refund take?</strong></p>
+                <p>A: Refunds are processed within 5-7 business days after we receive and verify the returned item.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Hospital Appointments</h3>
+                <p><strong>Q: How do I book a hospital appointment?</strong></p>
+                <p>A: Go to the Hospital section, select a hospital, choose date and time slot, and complete the booking
+                    with a ₹100 confirmation fee.</p>
+
+                <p><strong>Q: Can I cancel my appointment?</strong></p>
+                <p>A: Yes, you can cancel scheduled appointments from "My Hospital Appointments" section.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Lab Tests</h3>
+                <p><strong>Q: Do you provide home sample collection?</strong></p>
+                <p>A: Yes, our trained phlebotomists will visit your home to collect samples at your convenience.</p>
+
+                <p><strong>Q: When will I get my reports?</strong></p>
+                <p>A: Most reports are available within 24-48 hours. You'll receive them via email and in your account.
+                </p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Account & Privacy</h3>
+                <p><strong>Q: Is my personal information safe?</strong></p>
+                <p>A: Yes, we use industry-standard encryption and never share your data with third parties without
+                    consent.</p>
+
+                <p><strong>Q: How do I reset my password?</strong></p>
+                <p>A: Click "Forgot Password" on the login page and follow the OTP verification process.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>Still Have Questions?</h3>
+                <p>Contact our customer support team:</p>
+                <ul>
+                    <li>Phone: +91 1800-123-4567</li>
+                    <li>Email: support@ezyheal.com</li>
+                    <li>Live Chat: Available on website</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="terms-footer">
+            <button class="auth-submit-btn" onclick="closeFaqModal()"><i class="fas fa-check"></i> Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Policy Modal -->
+<div class="terms-modal" id="privacy-modal">
+    <div class="auth-modal-overlay" onclick="closePrivacyModal()"></div>
+    <div class="auth-modal-content terms-content">
+        <button class="auth-close" onclick="closePrivacyModal()"><i class="fas fa-times"></i></button>
+
+        <div class="terms-header">
+            <h2><i class="fas fa-shield-alt"></i> Privacy Policy</h2>
+            <p>Last Updated: January 2026</p>
+        </div>
+
+        <div class="terms-body">
+            <div class="terms-section">
+                <h3>1. Introduction</h3>
+                <p>EzyHeal ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how
+                    we collect, use, disclose, and safeguard your information when you use our website and services.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>2. Information We Collect</h3>
+                <p><strong>Personal Information:</strong></p>
+                <ul>
+                    <li>Name, email address, phone number</li>
+                    <li>Delivery address and billing information</li>
+                    <li>Date of birth and gender (optional)</li>
+                    <li>Payment information (processed securely)</li>
+                </ul>
+                <p><strong>Health Information:</strong></p>
+                <ul>
+                    <li>Prescription details and medical history</li>
+                    <li>Lab test results and reports</li>
+                    <li>Consultation records</li>
+                </ul>
+                <p><strong>Technical Information:</strong></p>
+                <ul>
+                    <li>IP address, browser type, device information</li>
+                    <li>Cookies and usage data</li>
+                    <li>Location data (with permission)</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>3. How We Use Your Information</h3>
+                <ul>
+                    <li>Process and deliver your orders</li>
+                    <li>Provide customer support and respond to inquiries</li>
+                    <li>Send order updates and notifications</li>
+                    <li>Improve our services and user experience</li>
+                    <li>Comply with legal obligations</li>
+                    <li>Prevent fraud and ensure security</li>
+                    <li>Send promotional offers (with your consent)</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>4. Information Sharing</h3>
+                <p>We do not sell your personal information. We may share your data with:</p>
+                <ul>
+                    <li><strong>Service Providers:</strong> Delivery partners, payment processors, lab partners</li>
+                    <li><strong>Healthcare Professionals:</strong> Doctors and pharmacists for consultation</li>
+                    <li><strong>Legal Authorities:</strong> When required by law or to protect rights</li>
+                    <li><strong>Business Transfers:</strong> In case of merger or acquisition</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>5. Data Security</h3>
+                <p>We implement industry-standard security measures to protect your information:</p>
+                <ul>
+                    <li>SSL encryption for data transmission</li>
+                    <li>Secure servers with firewall protection</li>
+                    <li>Regular security audits and updates</li>
+                    <li>Access controls and authentication</li>
+                    <li>Employee training on data protection</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>6. Cookies and Tracking</h3>
+                <p>We use cookies to enhance your experience:</p>
+                <ul>
+                    <li><strong>Essential Cookies:</strong> Required for website functionality</li>
+                    <li><strong>Analytics Cookies:</strong> Help us understand usage patterns</li>
+                    <li><strong>Marketing Cookies:</strong> Personalize ads and content</li>
+                </ul>
+                <p>You can control cookies through your browser settings.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>7. Your Rights</h3>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access your personal information</li>
+                    <li>Correct inaccurate data</li>
+                    <li>Request deletion of your data</li>
+                    <li>Opt-out of marketing communications</li>
+                    <li>Withdraw consent at any time</li>
+                    <li>Data portability</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>8. Data Retention</h3>
+                <p>We retain your information for as long as necessary to:</p>
+                <ul>
+                    <li>Provide our services</li>
+                    <li>Comply with legal obligations</li>
+                    <li>Resolve disputes</li>
+                    <li>Enforce our agreements</li>
+                </ul>
+                <p>Medical records are retained as per regulatory requirements.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>9. Children's Privacy</h3>
+                <p>Our services are not intended for children under 18. We do not knowingly collect information from
+                    children. If you believe we have collected data from a child, please contact us immediately.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>10. Third-Party Links</h3>
+                <p>Our website may contain links to third-party websites. We are not responsible for their privacy
+                    practices. Please review their privacy policies before providing any information.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>11. Changes to Privacy Policy</h3>
+                <p>We may update this Privacy Policy periodically. We will notify you of significant changes via email
+                    or website notice. Continued use of our services constitutes acceptance of the updated policy.</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>12. Contact Us</h3>
+                <p>For privacy-related questions or to exercise your rights, contact us at:</p>
+                <ul>
+                    <li><strong>Email:</strong> privacy@ezyheal.com</li>
+                    <li><strong>Phone:</strong> +91 1800-123-4567</li>
+                    <li><strong>Address:</strong> Data Protection Officer, EzyHeal, 12 Raja Park, Jaipur, Rajasthan -
+                        302004</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>13. Consent</h3>
+                <p>By using EzyHeal services, you consent to the collection and use of your information as described in
+                    this Privacy Policy.</p>
+            </div>
+        </div>
+
+        <div class="terms-footer">
+            <button class="auth-submit-btn" onclick="closePrivacyModal()"><i class="fas fa-check"></i> I
+                Understand</button>
+        </div>
+    </div>
+</div>

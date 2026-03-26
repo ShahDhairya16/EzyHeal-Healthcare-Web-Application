@@ -1,0 +1,56 @@
+def send_otp_email(to_email, otp):
+    """Send OTP via email with HTML design"""
+    try:
+        subject = "EzyHeal - Your OTP Code"
+        html_body = f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>
+body{{font-family:Arial,sans-serif;background-color:#f4f4f4;margin:0;padding:0}}
+.container{{max-width:600px;margin:50px auto;background-color:#fff;border-radius:10px;padding:30px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}}
+.header{{text-align:center;color:#4CAF50;margin-bottom:30px}}
+.otp-box{{background-color:#f8f9fa;border:2px dashed #4CAF50;border-radius:8px;padding:20px;text-align:center;margin:20px 0}}
+.otp-code{{font-size:32px;font-weight:bold;color:#4CAF50;letter-spacing:5px;margin:10px 0}}
+.message{{color:#555;line-height:1.6;margin:20px 0}}
+.warning{{color:#ff6b6b;font-size:14px;margin-top:20px}}
+.footer{{text-align:center;color:#888;font-size:12px;margin-top:30px;padding-top:20px;border-top:1px solid #eee}}
+</style></head><body>
+<div class="container"><div class="header"><h1>EzyHeal</h1><h2>OTP Verification</h2></div>
+<div class="message"><p>Hello,</p><p>You have requested a One-Time Password (OTP) for your EzyHeal account.</p></div>
+<div class="otp-box"><p style="margin:0;color:#666">Your OTP Code:</p><div class="otp-code">{otp}</div><p style="margin:0;color:#666;font-size:14px">Valid for 5 minutes</p></div>
+<div class="message"><p>Please enter this code to complete your verification process.</p><p class="warning">⚠️ Do not share this OTP with anyone.</p></div>
+<div class="footer"><p>If you didn't request this OTP, please ignore this email.</p><p>&copy; 2026 EzyHeal. All rights reserved.</p></div>
+</div></body></html>"""
+        plain_body = f"""EzyHeal - OTP Verification
+
+Your OTP Code: {otp}
+
+This code is valid for 5 minutes.
+Please enter this code to complete your verification process.
+
+Do not share this OTP with anyone.
+
+If you didn't request this OTP, please ignore this email."""
+        if not EMAIL_ADDRESS or not EMAIL_PASSWORD:
+            print(f"[EMAIL-OTP] To: {to_email}, OTP: {otp}")
+            return True, None
+        msg = MIMEMultipart('alternative')
+        msg['From'] = EMAIL_ADDRESS
+        msg['To'] = to_email
+        msg['Subject'] = subject
+        part1 = MIMEText(plain_body, 'plain', 'utf-8')
+        part2 = MIMEText(html_body, 'html', 'utf-8')
+        msg.attach(part1)
+        msg.attach(part2)
+        server = smtplib.SMTP(SMTP_SERVER, SMTP_PORT)
+        server.starttls()
+        server.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
+        server.send_message(msg)
+        server.quit()
+        print(f"[EMAIL-OTP] Successfully sent OTP to {to_email}")
+        return True, None
+    except Exception as e:
+        error_msg = str(e)
+        print(f"[EMAIL-OTP] Error: {error_msg}")
+        if OTP_DEV_CONSOLE_FALLBACK:
+            print(f"[EMAIL-OTP] Fallback OTP for {to_email}: {otp}")
+            return True, f"Email send failed; console fallback used: {error_msg}"
+        return False, error_msg

@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EzyHeal Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background: #f5f6fa;
+        }
+
+        .dashboard.active {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            grid-column: 1;
+            grid-row: 1 / -1;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            padding: 25px 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-header p {
+            color: #95a5a6;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            border-left: 4px solid #667eea;
+            padding-left: 16px;
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            width: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            grid-column: 2;
+            grid-row: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+
+        .top-bar h1 {
+            color: #2c3e50;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            width: 100%;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #667eea;
+        }
+
+        .stat-card.green::before { background: #4CAF50; }
+        .stat-card.blue::before { background: #3498db; }
+        .stat-card.orange::before { background: #e67e22; }
+        .stat-card.red::before { background: #e74c3c; }
+
+        .stat-card h3 {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .stat-card i {
+            font-size: 48px;
+            opacity: 0.15;
+            float: right;
+            margin-top: -5px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-box {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            width: 300px;
+            max-width: 100%;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            flex: 1 1 240px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-primary {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Data Table */
+        .data-table {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            overflow-y: hidden;
+            width: 100%;
+        }
+
+        .offcanvas-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge.success { background: #d4edda; color: #155724; }
+        .badge.warning { background: #fff3cd; color: #856404; }
+        .badge.danger { background: #f8d7da; color: #721c24; }
+        .badge.info { background: #d1ecf1; color: #0c5460; }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #95a5a6;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #95a5a6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard.active {
+                grid-template-columns: 220px 1fr;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard.active {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr;
+            }
+
+            .sidebar {
+                grid-column: 1;
+                grid-row: 2;
+                padding: 10px 0;
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                width: 240px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 2000;
+            }
+
+            .dashboard.menu-open .sidebar {
+                transform: translateX(0);
+            }
+
+            .dashboard.menu-open .offcanvas-backdrop {
+                display: block;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .main-content {
+                grid-column: 1;
+                grid-row: 3;
+                flex-direction: column;
+                min-width: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            th, td {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .top-bar {
+                flex-direction: row;
+                gap: 12px;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            #page-title {
+                flex: 1 1 auto;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-actions {
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100%;
+                flex: 1 1 100%;
+            }
+
+            table {
+                min-width: 720px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .content-area {
+                padding: 16px;
+            }
+
+            .top-bar {
+                padding: 16px 20px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            table {
+                min-width: 640px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="login-page">
+        <div class="login-box">
+            <div class="login-header">
+                <h1><i class="fas fa-user-shield"></i> Admin Login</h1>
+                <p>EzyHeal Administration Panel</p>
+            </div>
+            <form onsubmit="adminLogin(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="admin-username" placeholder="Enter admin username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-heartbeat"></i> EzyHeal Admin</h2>
+                <p id="admin-name">Administrator</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="active" onclick="showSection(event, 'overview')"><i class="fas fa-chart-line"></i> Overview</a></li>
+                <li><a onclick="showSection(event, 'users')"><i class="fas fa-users"></i> Users</a></li>
+                <li><a onclick="showSection(event, 'appointments')"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li><a onclick="showSection(event, 'lab-tests')"><i class="fas fa-flask"></i> Lab Tests</a></li>
+                <li><a onclick="showSection(event, 'medicines')"><i class="fas fa-pills"></i> Medicines</a></li>
+                <li><a onclick="showSection(event, 'orders')"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            </ul>
+        </div>
+
+        <div class="offcanvas-backdrop" onclick="toggleMenu(false)"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title"><i class="fas fa-chart-line"></i> Dashboard Overview</h1>
+                <button class="logout-btn" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+
+            <div class="content-area">
+                <!-- Overview Section -->
+                <div class="content-section active" id="overview-section">
+                    <div class="stats-grid">
+                        <div class="stat-card green">
+                            <h3>Total Users</h3>
+                            <div class="value" id="stat-users">0</div>
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-card blue">
+                            <h3>Total Orders</h3>
+                            <div class="value" id="stat-orders">0</div>
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-card orange">
+                            <h3>Total Appointments</h3>
+                            <div class="value" id="stat-appointments">0</div>
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-card red">
+                            <h3>Medicines</h3>
+                            <div class="value" id="stat-medicines">0</div>
+                            <i class="fas fa-pills"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div class="content-section" id="users-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users"></i> User Management</h2>
+                        <div class="section-actions">
+                            <input type="text" class="search-box" placeholder="Search users..." onkeyup="searchTable('users-table', this.value)">
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <div id="users-content" class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Section -->
+                <div class="content-section" id="appointments-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-calendar-check"></i> Appointments</h2>
+                        <div class="section-actions">
+                            <input type="text" class="search-box" placeholder="Search appointments..." onkeyup="searchTable('appointments-table', this.value)">
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <div id="appointments-content" class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lab Tests Section -->
+                <div class="content-section" id="lab-tests-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-flask"></i> Lab Test Bookings</h2>
+                        <div class="section-actions">
+                            <input type="text" class="search-box" placeholder="Search lab tests..." onkeyup="searchTable('lab-tests-table', this.value)">
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <div id="lab-tests-content" class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medicines Section -->
+                <div class="content-section" id="medicines-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-pills"></i> Medicine Catalog</h2>
+                        <div class="section-actions">
+                            <input type="text" class="search-box" placeholder="Search medicines..." onkeyup="searchTable('medicines-table', this.value)">
+                            <button class="btn-primary" onclick="showAddMedicineForm()"><i class="fas fa-plus"></i> Add Medicine</button>
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <div id="medicines-content" class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div class="content-section" id="orders-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-shopping-bag"></i> Order Management</h2>
+                        <div class="section-actions">
+                            <input type="text" class="search-box" placeholder="Search orders..." onkeyup="searchTable('orders-table', this.value)">
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <div id="orders-content" class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Medicine Modal -->
+    <div id="add-medicine-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; padding: 30px; border-radius: 12px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.3); position: relative;">
+            <button type="button" style="position: absolute; top: 15px; right: 15px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 35px; height: 35px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;" onclick="hideAddMedicineForm()" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 style="margin-top: 0; margin-bottom: 5px; color: #2c3e50;"><i class="fas fa-pills"></i> Add New Medicine</h2>
+            <p style="color: #999; margin-bottom: 20px; font-size: 13px;">Fill in the details to add a new medicine to the catalog</p>
+            <form onsubmit="handleAddMedicine(event)">
+                <!-- Basic Info Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Medicine Name *</label>
+                        <input type="text" id="med-name" placeholder="e.g., Aspirin 500mg" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Price (₹) *</label>
+                        <input type="number" id="med-price" placeholder="100" step="0.01" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                </div>
+
+                <!-- Category & Stock Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Category *</label>
+                        <select id="med-category" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                            <option value="">Select Category</option>
+                            <option value="Gastric Health">Gastric Health</option>
+                            <option value="Antibiotics">Antibiotics</option>
+                            <option value="Pain Relief">Pain Relief</option>
+                            <option value="Cardiovascular">Cardiovascular</option>
+                            <option value="Vitamins">Vitamins</option>
+                            <option value="Diabetes">Diabetes</option>
+                            <option value="Cold & Cough">Cold & Cough</option>
+                            <option value="Digestive">Digestive</option>
+                            <option value="Hormonal">Hormonal</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Stock Quantity *</label>
+                        <input type="number" id="med-stock" placeholder="100" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                </div>
+
+                <!-- Rating & Prescription Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Rating (0-5)</label>
+                        <input type="number" id="med-rating" placeholder="4.0" min="0" max="5" step="0.1" value="4.0" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                    <div style="display: flex; align-items: flex-end; margin-bottom: 0;">
+                        <label style="display: flex; align-items: center; font-weight: 600; color: #333; gap: 10px;">
+                            <input type="checkbox" id="med-prescription">
+                            Requires Prescription
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div style="margin-top: 15px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Description</label>
+                    <textarea id="med-description" placeholder="Detailed description of the medicine..." style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 70px; font-size: 14px;"></textarea>
+                </div>
+
+                <!-- Medicine Image Upload -->
+                <div style="margin-top: 15px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Medicine Image</label>
+                    <div style="display: grid; grid-template-columns: 1fr 120px; gap: 15px;">
+                        <div>
+                            <input type="file" id="med-image" accept="image/*" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px; cursor: pointer;">
+                            <small style="color: #999; display: block; margin-top: 5px;">Formats: JPG, PNG, WebP (Max 5MB)</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <img id="med-image-preview" src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&h=100&fit=crop" alt="Preview" style="width: 100px; height: 100px; border-radius: 8px; object-fit: cover; border: 2px solid #e0e0e0;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usage & Side Effects Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Usage Instructions</label>
+                        <textarea id="med-usage" placeholder="How to use this medicine..." style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 60px; font-size: 14px;"></textarea>
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Side Effects</label>
+                        <textarea id="med-side-effects" placeholder="Possible side effects..." style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 60px; font-size: 14px;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" style="flex: 1; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-save"></i> Add Medicine
+                    </button>
+                    <button type="button" onclick="hideAddMedicineForm()" style="flex: 1; padding: 12px; background: #999; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Medicine Modal -->
+    <div id="edit-medicine-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; padding: 30px; border-radius: 12px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.3); position: relative;">
+            <button type="button" style="position: absolute; top: 15px; right: 15px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 35px; height: 35px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;" onclick="hideEditMedicineForm()" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 style="margin-top: 0; margin-bottom: 5px; color: #2c3e50;"><i class="fas fa-edit"></i> Edit Medicine</h2>
+            <p style="color: #999; margin-bottom: 20px; font-size: 13px;">Update medicine details</p>
+            <form onsubmit="handleEditMedicine(event)">
+                <input type="hidden" id="edit-med-id">
+                <!-- Basic Info Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Medicine Name *</label>
+                        <input type="text" id="edit-med-name" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Price (₹) *</label>
+                        <input type="number" id="edit-med-price" step="0.01" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                </div>
+
+                <!-- Category & Stock Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Category *</label>
+                        <select id="edit-med-category" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                            <option value="Gastric Health">Gastric Health</option>
+                            <option value="Antibiotics">Antibiotics</option>
+                            <option value="Pain Relief">Pain Relief</option>
+                            <option value="Cardiovascular">Cardiovascular</option>
+                            <option value="Vitamins">Vitamins</option>
+                            <option value="Diabetes">Diabetes</option>
+                            <option value="Cold & Cough">Cold & Cough</option>
+                            <option value="Digestive">Digestive</option>
+                            <option value="Hormonal">Hormonal</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Stock Quantity *</label>
+                        <input type="number" id="edit-med-stock" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                </div>
+
+                <!-- Rating & Prescription Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Rating (0-5)</label>
+                        <input type="number" id="edit-med-rating" min="0" max="5" step="0.1" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px;">
+                    </div>
+                    <div style="display: flex; align-items: flex-end; margin-bottom: 0;">
+                        <label style="display: flex; align-items: center; font-weight: 600; color: #333; gap: 10px;">
+                            <input type="checkbox" id="edit-med-prescription">
+                            Requires Prescription
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div style="margin-top: 15px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Description</label>
+                    <textarea id="edit-med-description" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 70px; font-size: 14px;"></textarea>
+                </div>
+
+                <!-- Medicine Image Upload -->
+                <div style="margin-top: 15px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Medicine Image</label>
+                    <div style="display: grid; grid-template-columns: 1fr 120px; gap: 15px;">
+                        <div>
+                            <input type="file" id="edit-med-image" accept="image/*" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 14px; cursor: pointer;">
+                            <small style="color: #999; display: block; margin-top: 5px;">Leave empty to keep current image</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <img id="edit-med-image-preview" src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&h=100&fit=crop" alt="Preview" style="width: 100px; height: 100px; border-radius: 8px; object-fit: cover; border: 2px solid #e0e0e0;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usage & Side Effects Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Usage Instructions</label>
+                        <textarea id="edit-med-usage" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 60px; font-size: 14px;"></textarea>
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px; color: #333;">Side Effects</label>
+                        <textarea id="edit-med-side-effects" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 60px; font-size: 14px;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" style="flex: 1; padding: 12px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-save"></i> Update Medicine
+                    </button>
+                    <button type="button" onclick="hideEditMedicineForm()" style="flex: 1; padding: 12px; background: #999; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Cancellation Confirmation Modal -->
+    <div id="cancel-order-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2500; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; padding: 40px; border-radius: 15px; width: 90%; max-width: 450px; box-shadow: 0 15px 50px rgba(0,0,0,0.3); position: relative; text-align: center; animation: slideIn 0.3s ease-out;">
+            <button type="button" style="position: absolute; top: 15px; right: 15px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 35px; height: 35px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" onclick="closeCancelOrderModal()" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div style="background: #fff3cd; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px; color: #ff9800;">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            
+            <h2 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 24px;">Cancel Order?</h2>
+            <p style="color: #666; margin: 0 0 25px 0; font-size: 15px; line-height: 1.6;">
+                Are you sure you want to cancel this order? <strong>Order ID: <span id="cancel-order-id-display" style="color: #e74c3c;">N/A</span></strong>
+                <br><br>
+                This action cannot be undone.
+            </p>
+            
+            <div style="display: flex; gap: 12px; margin-top: 30px;">
+                <button type="button" onclick="closeCancelOrderModal()" style="flex: 1; padding: 12px 20px; background: #ecf0f1; color: #2c3e50; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s;" onmouseover="this.style.background='#d5dbdb'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)'" onmouseout="this.style.background='#ecf0f1'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <i class="fas fa-times"></i> Keep Order
+                </button>
+                <button type="button" onclick="confirmCancelOrder()" style="flex: 1; padding: 12px 20px; background: #e74c3c; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s;" onmouseover="this.style.background='#c0392b'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(231,76,60,0.3)'" onmouseout="this.style.background='#e74c3c'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <i class="fas fa-trash"></i> Confirm Cancel
+                </button>
+            </div>
+        </div>
+        
+        <style>
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5555/api';
+
+        // Admin Login
+        function adminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+
+            // Simple admin check (username: admin, password: admin123)
+            if (username === 'admin' && password === 'admin123') {
+                localStorage.setItem('adminLoggedIn', 'true');
+                localStorage.setItem('adminName', username);
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                loadDashboardData();
+            } else {
+                alert('Invalid credentials! Use username: admin, password: admin123');
+            }
+        }
+
+        // Admin Logout
+        function adminLogout() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminName');
+            location.reload();
+        }
+
+        // Check if admin is logged in
+        window.onload = function() {
+            if (localStorage.getItem('adminLoggedIn') === 'true') {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                document.getElementById('admin-name').textContent = localStorage.getItem('adminName');
+                loadDashboardData();
+            }
+        };
+
+        // Load Dashboard Data
+        function loadDashboardData() {
+            fetch(`${API_BASE}/admin/dashboard`)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('stat-users').textContent = data.total_users || 0;
+                    document.getElementById('stat-orders').textContent = data.total_orders || 0;
+                    document.getElementById('stat-appointments').textContent = data.total_appointments || 0;
+                    document.getElementById('stat-medicines').textContent = data.total_medicines || 0;
+                })
+                .catch(err => console.error('Error loading dashboard:', err));
+        }
+
+        function toggleMenu(force) {
+            const dashboard = document.getElementById('dashboard');
+            if (!dashboard) return;
+            if (typeof force === 'boolean') {
+                dashboard.classList.toggle('menu-open', force);
+            } else {
+                dashboard.classList.toggle('menu-open');
+            }
+        }
+
+        // Show Section
+        function showSection(event, section) {
+            event.preventDefault();
+            
+            // Update active menu
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            event.target.closest('a').classList.add('active');
+
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(section + '-section').classList.add('active');
+
+            // Update title
+            const titles = {
+                'overview': '<i class="fas fa-chart-line"></i> Dashboard Overview',
+                'users': '<i class="fas fa-users"></i> User Management',
+                'appointments': '<i class="fas fa-calendar-check"></i> Appointments',
+                'lab-tests': '<i class="fas fa-flask"></i> Lab Test Bookings',
+                'medicines': '<i class="fas fa-pills"></i> Medicine Catalog',
+                'orders': '<i class="fas fa-shopping-bag"></i> Order Management'
+            };
+            document.getElementById('page-title').innerHTML = titles[section];
+
+            // Load data for section
+            if (section === 'users') loadUsers();
+            else if (section === 'appointments') loadAppointments();
+            else if (section === 'lab-tests') loadLabTests();
+            else if (section === 'medicines') loadMedicines();
+            else if (section === 'orders') loadOrders();
+
+            toggleMenu(false);
+        }
+
+        // Load Users
+        function loadUsers() {
+            document.getElementById('users-content').innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            fetch(`${API_BASE}/admin/users`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.users && data.users.length > 0) {
+                        let html = `
+                            <table id="users-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Joined</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+                        data.users.forEach(user => {
+                            html += `
+                                <tr>
+                                    <td>${user.id}</td>
+                                    <td>${user.name}</td>
+                                    <td>${user.email}</td>
+                                    <td>${user.phone || 'N/A'}</td>
+                                    <td>${new Date(user.created_at).toLocaleDateString()}</td>
+                                </tr>
+                            `;
+                        });
+                        html += '</tbody></table>';
+                        document.getElementById('users-content').innerHTML = html;
+                    } else {
+                        document.getElementById('users-content').innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No users found</p></div>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading users:', err);
+                    document.getElementById('users-content').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading users</p></div>';
+                });
+        }
+
+        // Load Appointments
+        function loadAppointments() {
+            document.getElementById('appointments-content').innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            fetch(`${API_BASE}/admin/appointments`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.appointments && data.appointments.length > 0) {
+                        let html = `
+                            <table id="appointments-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+                        data.appointments.forEach(apt => {
+                            const statusClass = apt.status === 'confirmed' ? 'success' : apt.status === 'pending' ? 'warning' : 'danger';
+                            const paymentClass = apt.payment_status === 'paid' ? 'success' : 'warning';
+                            html += `
+                                <tr>
+                                    <td>#${apt.id}</td>
+                                    <td>${apt.user_name || 'N/A'}</td>
+                                    <td>${apt.appointment_date}</td>
+                                    <td>${apt.appointment_time}</td>
+                                    <td><span class="badge ${statusClass}">${apt.status}</span></td>
+                                    <td><span class="badge ${paymentClass}">${apt.payment_status}</span></td>
+                                </tr>
+                            `;
+                        });
+                        html += '</tbody></table>';
+                        document.getElementById('appointments-content').innerHTML = html;
+                    } else {
+                        document.getElementById('appointments-content').innerHTML = '<div class="empty-state"><i class="fas fa-calendar-check"></i><p>No appointments found</p></div>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading appointments:', err);
+                    document.getElementById('appointments-content').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading appointments</p></div>';
+                });
+        }
+
+        // Load Lab Test Bookings
+        function loadLabTests() {
+            document.getElementById('lab-tests-content').innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+
+            fetch(`${API_BASE}/admin/lab-tests`)
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error(`HTTP ${res.status}`);
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.lab_tests && data.lab_tests.length > 0) {
+                        let html = `
+                            <table id="lab-tests-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Lab</th>
+                                        <th>Test</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+                        data.lab_tests.forEach(booking => {
+                            const statusClass = booking.status === 'scheduled' ? 'success' : booking.status === 'pending' ? 'warning' : 'danger';
+                            const paymentClass = booking.payment_status === 'paid' ? 'success' : 'warning';
+                            html += `
+                                <tr>
+                                    <td>#${booking.id}</td>
+                                    <td>${booking.user_name || 'N/A'}</td>
+                                    <td>${booking.user_email || 'N/A'}</td>
+                                    <td>${booking.user_phone || 'N/A'}</td>
+                                    <td>${booking.lab_name || 'N/A'}</td>
+                                    <td>${booking.test_name || 'N/A'}</td>
+                                    <td>${booking.appointment_date || '-'}</td>
+                                    <td>${booking.appointment_time || '-'}</td>
+                                    <td><span class="badge ${statusClass}">${booking.status || 'pending'}</span></td>
+                                    <td><span class="badge ${paymentClass}">${booking.payment_status || 'pending'}</span></td>
+                                </tr>
+                            `;
+                        });
+                        html += '</tbody></table>';
+                        document.getElementById('lab-tests-content').innerHTML = html;
+                    } else {
+                        document.getElementById('lab-tests-content').innerHTML = '<div class="empty-state"><i class="fas fa-flask"></i><p>No lab test bookings found</p></div>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading lab tests:', err);
+                    document.getElementById('lab-tests-content').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading lab test bookings</p></div>';
+                });
+        }
+
+        // Load Medicines
+        function loadMedicines() {
+            document.getElementById('medicines-content').innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            fetch(`${API_BASE}/medicines`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.medicines && data.medicines.length > 0) {
+                        let html = `
+                            <table id="medicines-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Category</th>
+                                        <th>Rating</th>
+                                        <th>Rx</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+                        data.medicines.forEach(med => {
+                            const stockClass = med.stock_quantity < 20 ? 'danger' : med.stock_quantity < 50 ? 'warning' : 'success';
+                            const rxBadge = med.requires_prescription ? '<span class="badge danger">Yes</span>' : '<span class="badge success">No</span>';
+                            html += `
+                                <tr>
+                                    <td>${med.id}</td>
+                                    <td><strong>${med.name}</strong></td>
+                                    <td>₹${med.price || 0}</td>
+                                    <td><span class="badge ${stockClass}">${med.stock_quantity || 0}</span></td>
+                                    <td>${med.category || 'General'}</td>
+                                    <td>⭐ ${med.rating || 4.0}</td>
+                                    <td>${rxBadge}</td>
+                                    <td>
+                                        <button onclick="editMedicine(${med.id})" style="background:#3498db;color:white;border:none;padding:6px 10px;border-radius:4px;cursor:pointer;margin-right:5px;" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button onclick="deleteMedicine(${med.id}, '${med.name.replace(/'/g, "\\'")}')" style="background:#e74c3c;color:white;border:none;padding:6px 10px;border-radius:4px;cursor:pointer;" title="Delete"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `;
+                        });
+                        html += '</tbody></table>';
+                        document.getElementById('medicines-content').innerHTML = html;
+                    } else {
+                        document.getElementById('medicines-content').innerHTML = '<div class="empty-state"><i class="fas fa-pills"></i><p>No medicines found</p></div>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading medicines:', err);
+                    document.getElementById('medicines-content').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading medicines</p></div>';
+                });
+        }
+
+        // Load Orders
+        function loadOrders() {
+            document.getElementById('orders-content').innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            fetch(`${API_BASE}/admin/orders/all`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.orders && data.orders.length > 0) {
+                        let html = `
+                            <table id="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>User</th>
+                                        <th>Items & Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+                        data.orders.forEach(order => {
+                            const statusClass = order.status === 'delivered' ? 'success' : order.status === 'pending' ? 'warning' : 'info';
+                            
+                            // Build items display from already-parsed items array
+                            let itemsDisplay = 'N/A';
+                            try {
+                                const items = Array.isArray(order.items) ? order.items : [];
+                                if (items.length > 0) {
+                                    itemsDisplay = items.map(item => {
+                                        const qty = item.quantity || 1;
+                                        return `<div style="padding: 4px 0; font-size: 12px;">${item.name} <span style="color: #667eea; font-weight: bold;">x${qty}</span></div>`;
+                                    }).join('');
+                                }
+                            } catch (e) {
+                                itemsDisplay = 'Invalid items data';
+                            }
+                            
+                            html += `
+                                <tr>
+                                    <td>#${order.id}</td>
+                                    <td>${order.user_name || 'N/A'}</td>
+                                    <td style="font-size: 12px; line-height: 1.4;">${itemsDisplay}</td>
+                                    <td>₹${order.final_amount || 0}</td>
+                                    <td><span class="badge ${statusClass}">${order.status}</span></td>
+                                    <td>${new Date(order.created_at).toLocaleDateString()}</td>
+                                    <td>
+                                        ${order.status !== 'delivered' && order.status !== 'cancelled' ? `
+                                        <button class="btn btn-sm btn-danger" onclick="adminCancelOrder(${order.id})">
+                                            <i class="fas fa-times-circle"></i> Cancel
+                                        </button>
+                                        ` : `<span class="text-muted">-</span>`}
+                                    </td>
+                                </tr>
+                            `;
+                        });
+                        html += '</tbody></table>';
+                        document.getElementById('orders-content').innerHTML = html;
+                    } else {
+                        document.getElementById('orders-content').innerHTML = '<div class="empty-state"><i class="fas fa-shopping-bag"></i><p>No orders found</p></div>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading orders:', err);
+                    document.getElementById('orders-content').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading orders</p></div>';
+                });
+        }
+
+        // Search Table
+        function searchTable(tableId, searchText) {
+            const table = document.getElementById(tableId);
+            if (!table) return;
+            
+            const rows = table.getElementsByTagName('tr');
+            searchText = searchText.toLowerCase();
+
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchText) ? '' : 'none';
+            }
+        }
+
+        // Add Medicine Functions
+        function showAddMedicineForm() {
+            document.getElementById('add-medicine-modal').style.display = 'flex';
+        }
+
+        function hideAddMedicineForm() {
+            document.getElementById('add-medicine-modal').style.display = 'none';
+            document.getElementById('med-name').value = '';
+            document.getElementById('med-price').value = '';
+            document.getElementById('med-category').value = '';
+            document.getElementById('med-stock').value = '';
+            document.getElementById('med-description').value = '';
+            document.getElementById('med-usage').value = '';
+            document.getElementById('med-side-effects').value = '';
+            document.getElementById('med-image').value = '';
+            document.getElementById('med-image-preview').src = 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&h=100&fit=crop';
+            document.getElementById('med-rating').value = '4.0';
+            document.getElementById('med-prescription').checked = false;
+        }
+
+        // Image preview function
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageInput = document.getElementById('med-image');
+            if (imageInput) {
+                imageInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        // Validate file size (max 5MB)
+                        if (file.size > 5 * 1024 * 1024) {
+                            alert('⚠️ File size exceeds 5MB limit. Please choose a smaller image.');
+                            this.value = '';
+                            return;
+                        }
+                        
+                        // Validate file type
+                        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+                        if (!validTypes.includes(file.type)) {
+                            alert('⚠️ Invalid file type. Please use JPG, PNG, or WebP.');
+                            this.value = '';
+                            return;
+                        }
+                        
+                        // Show preview
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            document.getElementById('med-image-preview').src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+            
+            // Edit modal image preview
+            const editImageInput = document.getElementById('edit-med-image');
+            if (editImageInput) {
+                editImageInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (file.size > 5 * 1024 * 1024) {
+                            alert('⚠️ File size exceeds 5MB limit.');
+                            this.value = '';
+                            return;
+                        }
+                        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+                        if (!validTypes.includes(file.type)) {
+                            alert('⚠️ Invalid file type. Please use JPG, PNG, or WebP.');
+                            this.value = '';
+                            return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            document.getElementById('edit-med-image-preview').src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        });
+
+        function handleAddMedicine(event) {
+            event.preventDefault();
+
+            const medicineData = new FormData();
+            medicineData.append('name', document.getElementById('med-name').value);
+            medicineData.append('price', parseFloat(document.getElementById('med-price').value));
+            medicineData.append('category', document.getElementById('med-category').value);
+            medicineData.append('stock_quantity', parseInt(document.getElementById('med-stock').value));
+            medicineData.append('description', document.getElementById('med-description').value);
+            medicineData.append('usage', document.getElementById('med-usage').value || '');
+            medicineData.append('side_effects', document.getElementById('med-side-effects').value || '');
+            medicineData.append('rating', parseFloat(document.getElementById('med-rating').value) || 4.0);
+            medicineData.append('requires_prescription', document.getElementById('med-prescription').checked ? 1 : 0);
+            
+            // Add image file if selected
+            const imageFile = document.getElementById('med-image').files[0];
+            if (imageFile) {
+                medicineData.append('image', imageFile);
+            }
+
+            fetch(`${API_BASE}/medicines`, {
+                method: 'POST',
+                body: medicineData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.id) {
+                    alert('✅ Medicine added successfully! ' + data.medicine.name);
+                    // Notify other tabs (main site) to refresh their medicine list
+                    try { localStorage.setItem('med_added', String(Date.now())); } catch(e) {}
+                    hideAddMedicineForm();
+                    loadMedicines();
+                    loadDashboardData();
+                } else {
+                    alert('❌ Error: ' + (data.error || 'Failed to add medicine'));
+                }
+            })
+            .catch(err => {
+                console.error('Error adding medicine:', err);
+                alert('❌ Error adding medicine: ' + err.message);
+            });
+        }
+
+        // Edit Medicine
+        function editMedicine(medicineId) {
+            fetch(`${API_BASE}/medicines/${medicineId}`)
+                .then(res => res.json())
+                .then(med => {
+                    if (med.error) {
+                        alert('❌ Error: ' + med.error);
+                        return;
+                    }
+                    document.getElementById('edit-med-id').value = med.id;
+                    document.getElementById('edit-med-name').value = med.name || '';
+                    document.getElementById('edit-med-price').value = med.price || '';
+                    document.getElementById('edit-med-category').value = med.category || 'General';
+                    document.getElementById('edit-med-stock').value = med.stock_quantity || 0;
+                    document.getElementById('edit-med-description').value = med.description || '';
+                    document.getElementById('edit-med-usage').value = med.usage || '';
+                    document.getElementById('edit-med-side-effects').value = med.side_effects || '';
+                    document.getElementById('edit-med-rating').value = med.rating || 4.0;
+                    document.getElementById('edit-med-prescription').checked = med.requires_prescription ? true : false;
+                    if (med.img) {
+                        document.getElementById('edit-med-image-preview').src = med.img.startsWith('http') ? med.img : `http://localhost:5555${med.img}`;
+                    }
+                    document.getElementById('edit-medicine-modal').style.display = 'flex';
+                })
+                .catch(err => {
+                    console.error('Error fetching medicine:', err);
+                    alert('❌ Error loading medicine details');
+                });
+        }
+
+        function hideEditMedicineForm() {
+            document.getElementById('edit-medicine-modal').style.display = 'none';
+        }
+
+        function handleEditMedicine(event) {
+            event.preventDefault();
+            const medicineId = document.getElementById('edit-med-id').value;
+
+            const medicineData = new FormData();
+            medicineData.append('name', document.getElementById('edit-med-name').value);
+            medicineData.append('price', parseFloat(document.getElementById('edit-med-price').value));
+            medicineData.append('category', document.getElementById('edit-med-category').value);
+            medicineData.append('stock_quantity', parseInt(document.getElementById('edit-med-stock').value));
+            medicineData.append('description', document.getElementById('edit-med-description').value);
+            medicineData.append('usage', document.getElementById('edit-med-usage').value || '');
+            medicineData.append('side_effects', document.getElementById('edit-med-side-effects').value || '');
+            medicineData.append('rating', parseFloat(document.getElementById('edit-med-rating').value) || 4.0);
+            medicineData.append('requires_prescription', document.getElementById('edit-med-prescription').checked ? 1 : 0);
+            
+            const imageFile = document.getElementById('edit-med-image').files[0];
+            if (imageFile) {
+                medicineData.append('image', imageFile);
+            }
+
+            fetch(`${API_BASE}/medicines/${medicineId}`, {
+                method: 'PUT',
+                body: medicineData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.message) {
+                    alert('✅ ' + data.message);
+                    try { localStorage.setItem('med_updated', String(Date.now())); } catch(e) {}
+                    hideEditMedicineForm();
+                    loadMedicines();
+                } else {
+                    alert('❌ Error: ' + (data.error || 'Failed to update medicine'));
+                }
+            })
+            .catch(err => {
+                console.error('Error updating medicine:', err);
+                alert('❌ Error updating medicine: ' + err.message);
+            });
+        }
+
+        // Delete Medicine
+        function deleteMedicine(medicineId, medicineName) {
+            if (!confirm(`Are you sure you want to delete "${medicineName}"?\n\nThis action cannot be undone.`)) {
+                return;
+            }
+
+            fetch(`${API_BASE}/medicines/${medicineId}`, {
+                method: 'DELETE'
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.message) {
+                    alert('✅ ' + data.message);
+                    try { localStorage.setItem('med_deleted', String(Date.now())); } catch(e) {}
+                    loadMedicines();
+                    loadDashboardData();
+                } else {
+                    alert('❌ Error: ' + (data.error || 'Failed to delete medicine'));
+                }
+            })
+            .catch(err => {
+                console.error('Error deleting medicine:', err);
+                alert('❌ Error deleting medicine: ' + err.message);
+            });
+        }
+
+        // Admin Cancel Order Function
+        let cancelOrderId = null;
+        
+        function adminCancelOrder(orderId) {
+            cancelOrderId = orderId;
+            document.getElementById('cancel-order-id-display').textContent = orderId;
+            document.getElementById('cancel-order-modal').style.display = 'flex';
+        }
+        
+        function closeCancelOrderModal() {
+            document.getElementById('cancel-order-modal').style.display = 'none';
+            cancelOrderId = null;
+        }
+        
+        function confirmCancelOrder() {
+            if (!cancelOrderId) {
+                alert('❌ Error: Order ID not found');
+                return;
+            }
+
+            fetch(`${API_BASE}/orders/${cancelOrderId}/status`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: 'cancelled' })
+            })
+            .then(res => res.json())
+            .then(data => {
+                closeCancelOrderModal();
+                if (data.message) {
+                    // Show success alert/toast
+                    alert('✅ Order cancelled successfully');
+                    loadOrders();
+                    loadDashboardData();
+                } else {
+                    alert('❌ Error: ' + (data.error || 'Failed to cancel order'));
+                }
+            })
+            .catch(err => {
+                console.error('Error cancelling order:', err);
+                alert('❌ Error cancelling order: ' + err.message);
+            });
+        }
+    </script>
+</body>
+</html>
